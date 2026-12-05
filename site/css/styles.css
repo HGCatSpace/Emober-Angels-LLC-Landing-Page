@@ -157,7 +157,7 @@ a:hover{color:var(--copper-deep)}
 
 /* About */
 .about{padding-top:80px}
-.window{margin:48px 12px 0;border-radius:10px;overflow:hidden;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
+.window{margin:48px 12px 0;border-radius:10px;overflow:clip;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
 .chrome{position:relative;height:34px;display:flex;align-items:center;gap:22px;padding:0 12px;background:linear-gradient(#EFEDE8,#E4E1DA);border-bottom:1px solid var(--stone)}
 .lights{display:flex;gap:5px}
 .lights i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
@@ -165,7 +165,7 @@ a:hover{color:var(--copper-deep)}
 .arrows{display:none;gap:14px}
 .address{position:absolute;left:50%;top:50%;translate:-50% -50%;width:200px;height:21px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;background:#F8F7F4;box-shadow:inset 0 0 0 1px #D9D6CE;font-size:11px;color:var(--slate)}
 .shot{padding:22px 20px}
-.pane{padding:40px 20px;overflow:hidden}
+.pane{padding:40px 20px;overflow:clip} /* clip, not hidden: hidden makes a scroll container and view() would track it instead of the page */
 .pane-mission{background:#7200A6;color:#fff}
 .pane-vision{background:#FFB400;color:#000}
 /* MOBI guest type: Archivo condensed and Permanent Marker stand in for Acumin Variable and Darkness Rising */
