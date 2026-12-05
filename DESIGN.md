@@ -1,12 +1,86 @@
 ---
 name: Emober Angels
 description: A private-bank calm for an angel vehicle that invests only its own capital; the road from pitch to check.
+colors:
+  paper: "#F6F5F1"
+  ink: "#13213A"
+  slate: "#55607A"
+  copper: "#B0613A"
+  copper-deep: "#9A512E"
+  copper-light: "#D9A27E"
+  table: "#ECEAE3"
+  stone: "#CFCBC1"
+  stone-light: "#E2DFD7"
+  navy-2: "#1E2F52"
+  mist: "#C6CBD6"
+  mist-2: "#9AA3B8"
+  tint-mobility: "#22473B"
+  tint-fintech: "#6B3620"
+  tint-ai: "#1E2F66"
+typography:
+  display:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(36px, 2.6vw + 22px, 60px)"
+    fontWeight: 500
+    lineHeight: 1.06
+    letterSpacing: "-0.01em"
+  section-title:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(32px, 2.9vw + 18px, 60px)"
+    fontWeight: 500
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.55
+  eyebrow:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    letterSpacing: "0.14em"
+  wordmark:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontWeight: 600
+    letterSpacing: "0.09em"
+rounded:
+  control: "3px"
+  business-card: "6px"
+  window: "12px"
+  card: "16px"
+  pill: "999px"
+spacing:
+  gutter-mobile: "20px"
+  gutter-desktop: "64px"
+  section-mobile: "72px"
+  section-desktop: "128px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.control}"
+    height: "50px"
+    padding: "0 22px"
+  button-primary-hover:
+    backgroundColor: "{colors.navy-2}"
+  input:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "50px"
+    padding: "0 14px"
+  pill:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "40px"
+    padding: "0 22px"
 ---
-<!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
 
 # Emober Angels: design system
 
-Source of truth until code exists: the approved mockups in `docs/mockups/` (desktop 1440, mobile 390) and the brand board `docs/mockups/Brand.dc.html`. Values below were set and approved there on 2026-12-05.
+Source of truth: `site/css/styles.css` (its `:root` variables mirror the colors above). Refreshed from the built site on 2026-12-05; the approved mockups in `docs/mockups/` remain the visual reference.
 
 ## Overview
 
@@ -51,10 +125,11 @@ Thesis cards use deep line tints only as a bottom gradient: Mobility `#22473B`, 
 
 ## Layout
 
-- Desktop canvas 1440px, 64px side padding, 12-column grid with 24px gaps. Mobile 390px, 20px side padding, single column.
+- Breakpoints: 600px (tablet: two columns), 1024px (desktop: 12-column grid, 24px gaps), and 1280px with a pointer for the tilted Team cards. The side gutter is `clamp(20px, 4.45vw, 64px)`.
 - Sections breathe: 128–136px vertical padding on desktop, 72px on mobile.
 - Hero: copy and an inline pitch form on the left; on the right a 680px photo column with the check card in the sky and the pins on the road. On mobile the photo block (460px) follows the form.
-- Thesis is a looping carousel: 3 full cards plus peeking clones on desktop; 1 card plus a peek, an arrow and dots on mobile. Production uses horizontal `scroll-snap`, arrows, keyboard and swipe.
+- Thesis is a looping carousel on native `scroll-snap` (swipe and keyboard for free): 3 inert clones at each end let it wrap. Desktop centers the middle card with both arrows; below 1024px one card snaps to the start, with a next arrow and dots.
+- Only Thesis uses `content-visibility:auto`, with its measured content height as the estimate, so its photos do not compete with the hero and anchor jumps still land exactly.
 
 ## Elevation & Depth
 
@@ -73,11 +148,12 @@ Depth comes from layered, directional shadows (light from the top left) that rea
 
 ## Components
 
-- **Map pin (hero):** paper tag, square tip, contact and cast shadows. All three pins are identical and scaled by distance (1, .84, .70) from the pin tip (`transform-origin: 0 0` after `translate(-50%,-100%)`). They rise in staggered; the check pulses as the goal.
+- **Map pin (hero):** paper tag, square tip, contact and cast shadows. All three pins are identical. Each carries only `--week`; `s = 6/(week+6)` sets its height on the road, its scale (`.25 + .75s`, so 1, .81, .70) around the pin tip, and its rise delay. The check pulses as the goal.
 - **Thesis card:** a natural-color photo with a bottom tint (the line color at 100% at the foot, gone by 70%), a masked backdrop blur behind the text, and an inner black shade. A cut-out subject breaks the top edge. Hover or focus lifts the card 14px, reduces the blur, and only then reveals "Pitch us". On touch the pill is always visible.
-- **Business card (team):** navy and paper split, copper and navy bottom rules, the back card peeking behind. It faces you on hover or focus (desktop) or as it scrolls into the middle of the screen (mobile).
+- **Business card (team):** navy and paper split, copper and navy bottom rules, the back card peeking behind. It faces you on hover (1280px and up, with a pointer) or as it scrolls into the middle of the screen (everywhere else). The isotype is one `<symbol id="iso">` reused with `<use>`.
 - **Browser window (About/MOBI):** a Safari-style chrome (traffic lights, address pill) that frames the guest brand.
 - **Logo:** see `docs/brand/README.md`. The SVGs in `assets-src/brand/` are generated by `iso.py`.
+- **Generated assets:** `assets-src/make_images.py` (AVIF/WebP sizes), `make_social.py` (touch icons, `og.jpg`) and `build_pages.py` (privacy, terms and 404 with the home header and footer).
 
 ## Do's and Don'ts
 
