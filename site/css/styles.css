@@ -160,7 +160,7 @@ a:hover{color:var(--copper-deep)}
 
 /* About */
 .about{padding-top:80px}
-.window{margin:48px 12px 0;border-radius:10px;overflow:clip;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
+.window{view-timeline:--win;margin:48px 12px 0;border-radius:10px;overflow:clip;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
 .chrome{position:relative;height:34px;display:flex;align-items:center;gap:22px;padding:0 12px;background:linear-gradient(#EFEDE8,#E4E1DA);border-bottom:1px solid var(--stone)}
 .lights{display:flex;gap:5px}
 .lights i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
@@ -168,6 +168,9 @@ a:hover{color:var(--copper-deep)}
 .arrows{display:none;gap:14px}
 .address{position:absolute;left:50%;top:50%;translate:-50% -50%;width:200px;height:21px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;background:#F8F7F4;box-shadow:inset 0 0 0 1px #D9D6CE;font-size:11px;color:var(--slate)}
 .shot{padding:22px 20px}
+/* The window scrolls inside, like a real browser, so the section stays about one screen tall */
+.viewport{max-height:min(82svh,760px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#00E1BB #0E0E10}
+.viewport:focus-visible{outline:3px solid #00E1BB;outline-offset:-3px}
 .pane{padding:40px 20px;overflow:clip} /* clip, not hidden: hidden makes a scroll container and view() would track it instead of the page */
 .pane-mission{background:#7200A6;color:#fff}
 .pane-vision{background:#FFB400;color:#000}
@@ -201,7 +204,7 @@ a:hover{color:var(--copper-deep)}
 .sign span{font:400 22px/1.2 "Permanent Marker",cursive;rotate:-2deg}
 /* Scroll-driven ride: bursts in from the left and brakes, holds, then accelerates out to the right (the way the bike faces) */
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
-  .ride{animation:ride linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .ride{animation:ride linear both;animation-timeline:--win;animation-range:cover 0% cover 100%}
   @keyframes ride{0%{transform:translateX(-70%) scale(.86);opacity:0;animation-timing-function:cubic-bezier(.12,.9,.25,1)}38%,62%{transform:none;opacity:1}62%{animation-timing-function:cubic-bezier(.75,0,.88,.1)}100%{transform:translateX(70%) scale(.86);opacity:0}}
 }}
 .pledges{padding:48px var(--gutter) 72px}
@@ -230,7 +233,8 @@ a:hover{color:var(--copper-deep)}
   .shot .mframe,.shot picture{height:100%}
   .shot img{height:100%;aspect-ratio:auto}
   .panes{display:flex;flex-direction:column}
-  .kit{display:grid;grid-template-columns:5fr 7fr;align-items:center}
+  .viewport{max-height:min(82svh,651px)} /* first view: the photo and the three panes */
+  .kit{display:grid;grid-template-columns:2fr 1fr;align-items:center}
   .kit-copy{padding:64px 0 64px clamp(40px,4.45vw,64px)}
   .kit-list{font-size:22px}
   .promise{padding:56px clamp(40px,4.45vw,64px) 48px}
