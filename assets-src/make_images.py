@@ -13,7 +13,7 @@ JOBS = {
     "hero-road.png": (960, 1200, 1536),
     # MOBI block: official color logo and the swap-station photo, both taken from MOBI's brand manual
     "mobi-logo.png": (400,),
-    "mobi-fleet.png": (800, 1408),
+    "mobi-fleet.png": (600, 800, 1408),
     "mobi-swap-station.png": (800, 1385),
     # Thesis cards: shown at fixed framings (DESIGN.md), so one full-size file each
     "thesis-mobility.png": (1448,),
