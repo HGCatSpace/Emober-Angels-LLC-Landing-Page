@@ -18,6 +18,8 @@ Pedido del usuario (2026-12-05). Ya está prototipado en CSS en `MockDesktop` y 
 
 Este bloque usa a propósito el mundo visual de MOBI (manual de marca, págs. 23–25) y no el navy/cobre del resto del sitio.
 
+- **Ventana de navegador:** todo el bloque (foto, Mission y Vision) va dentro de una ventana tipo Safari de macOS. Tiene radio de 12 px (10 px en móvil), barra de título clara con el semáforo rojo/amarillo/verde, flechas y una barra de dirección (`emoberangels.com/on-the-road`, el dominio ficticio del cliente), y una sombra amplia. Así el estilo MOBI queda "enmarcado" como una página dentro de la página, sin chocar con el resto de la landing. La barra es decorativa (`aria-hidden`).
+
 - **Paleta MOBI:** violeta `#7200A6` (panel Mission), amarillo `#FFB400` (panel Vision), turquesa `#00E1BB` (cinta de Mission y esquinas del marco), rojo `#E4002B` (subrayado a pincel en "first check"), negro `#0E0E10` (celda de la foto) y blanco.
 - **Marco:** paspartú blanco con esquinas biseladas (sup. izq. e inf. der.) y una línea turquesa en esas esquinas, como los marcos del manual. Sombra `drop-shadow`; la celda negra recorta con `overflow:hidden`.
 - **Tipografía:** etiquetas en cinta de papel rasgado (`clip-path`) con fuente de marcador. Frases en grotesca de lectura.
