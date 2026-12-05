@@ -43,12 +43,13 @@ a{color:#13213A}a:hover{color:#9A512E}
 .tcard .clip{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--c);box-shadow:0 12px 30px -14px rgba(0,0,0,.55);transition:box-shadow .55s cubic-bezier(.22,1,.36,1)}
 .tcard img{position:absolute;max-width:none;display:block}
 /* color only at the bottom: 100% under the text, gone by ~70% of the height */
-.tcard .tint{position:absolute;inset:0;background:linear-gradient(to top,var(--c) 0%,color-mix(in srgb,var(--c) 78%,transparent) 26%,transparent 70%);transition:opacity .55s}
+.tcard .tint{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,16,.45) 0%,rgba(5,8,16,0) 52%),linear-gradient(to top,var(--c) 0%,color-mix(in srgb,var(--c) 88%,transparent) 30%,transparent 72%);transition:opacity .55s}
 /* blur only behind the text, fading out upward */
 .tcard .blur{position:absolute;inset:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);transition:backdrop-filter .55s,-webkit-backdrop-filter .55s}
 /* cut-out subject breaking the top edge; overlaps 16px into the card where it matches the photo exactly */
 .tcard .pop{position:absolute;left:0;right:0;top:calc(-1 * var(--p));height:calc(var(--p) + 16px);overflow:hidden;pointer-events:none;clip-path:polygon(0 0,100% 0,100% var(--p),calc(100% - 5px) calc(var(--p) + 1px),calc(100% - 11px) calc(var(--p) + 5px),calc(100% - 15px) calc(var(--p) + 11px),calc(100% - 16px) calc(var(--p) + 16px),calc(100% - 16px) 100%,16px 100%,16px calc(var(--p) + 16px),15px calc(var(--p) + 11px),11px calc(var(--p) + 5px),5px calc(var(--p) + 1px),0 var(--p))}
-.tcard .body{position:absolute;color:#fff}
+.tcard .body{position:absolute;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 18px rgba(0,0,0,.35)}
+.tcard .pill{text-shadow:none}
 .tcard .pill{opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
 .tcard:hover,.tcard:focus-within{transform:translateY(-14px)}
 .tcard:hover .clip,.tcard:focus-within .clip{box-shadow:0 34px 56px -22px rgba(0,0,0,.65)}
@@ -205,9 +206,9 @@ details summary{cursor:pointer;list-style:none}
 class Component extends DCLogic {
   thesisData() {
     return [
-        { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', tint: '#2F6151', cut: '/_blob/4b74af9f24d72c26c2c3c99590ce231d', p: 60, w: 810, h: 608, t: -178, l: -172, pt: -118, clone: 'false', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
-        { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', tint: '#8E4A2A', cut: '/_blob/2605690193156a2be0a5f149a2e5c065', p: 46, w: 773, h: 580, t: -239, l: -263, pt: -193, clone: 'false', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
-        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', tint: '#2A438C', cut: '/_blob/b1554e8ea858a9261f7b7014fe3c99f7', p: 60, w: 760, h: 570, t: -140, l: -82, pt: -80, clone: 'false', text: 'Software that takes real work off operations teams.' }
+        { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', tint: '#22473B', cut: '/_blob/dbae46d978ddb9a26716a1a690b06657', p: 60, w: 810, h: 608, t: -178, l: -172, pt: -118, clone: 'false', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
+        { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', tint: '#6B3620', cut: '/_blob/2605690193156a2be0a5f149a2e5c065', p: 46, w: 773, h: 580, t: -239, l: -263, pt: -193, clone: 'false', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
+        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', tint: '#1E2F66', cut: '/_blob/b1554e8ea858a9261f7b7014fe3c99f7', p: 60, w: 760, h: 570, t: -140, l: -82, pt: -80, clone: 'false', text: 'Software that takes real work off operations teams.' }
       ];
   }
   renderVals() {

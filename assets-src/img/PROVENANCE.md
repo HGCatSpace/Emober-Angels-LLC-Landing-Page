@@ -21,4 +21,13 @@ hero-road.png: generada por el usuario el 2026-12-05 (1536×1024). La about v2 s
 
 ## Recortes (derivados)
 
-`thesis-{mobility,fintech,ai}-cutout.webp`: se generaron el 2026-12-05 desde las fotos de Thesis con `rembg` (modelo `isnet-general-use`). El alfa por debajo de 170 se descartó para limpiar halos. Son 1448×1086 y están alineados píxel a píxel con su foto. Se usan para que el sujeto sobresalga del borde de la tarjeta.
+`thesis-{mobility,fintech,ai}-cutout.webp`: se generaron el 2026-12-05 desde las fotos de Thesis con `rembg`. Mobility usa `birefnet-general-lite`, porque `isnet-general-use` se comía el perfil de la cara; fintech y ai siguen con `isnet-general-use` (alfa < 170 descartado) hasta que lleguen sus fotos v2. Son 1448×1086 y están alineados píxel a píxel con su foto. Se usan para que el sujeto sobresalga del borde de la tarjeta.
+
+## Thesis v2 (pendientes, a generar por el usuario)
+
+Las de Fintech y Applied AI no contaban su línea: en una solo se ven celulares, sin negocio, y en la otra una persona sin el software. Para que el recorte funcione, el sujeto principal debe quedar en el tercio superior con aire por encima y sin cortarse en el borde de arriba.
+
+| Archivo | Uso | Prompt |
+|---|---|---|
+| thesis-fintech.png (v2) | Thesis · Fintech infrastructure (4:3) | A small neighborhood grocery store (bodega) in Lima, Peru, in daylight. Behind a wooden counter, the shopkeeper, a middle-aged woman in a navy apron, holds up her phone to show a payment confirmation while a customer on the near side of the counter scans a small QR code stand on the counter with his phone. Shelves full of everyday goods, sacks of rice and a fruit crate behind her make it clear it is a small business. Both people from the waist up, the shopkeeper's head and raised phone in the upper third of the frame with some headroom, the customer seen from behind over the shoulder and slightly out of focus. Warm natural light, muted colors with small accents of copper and green. Photorealistic documentary photograph, 35mm lens. No logos, no brand names, no readable text on packages or screens, no watermark. Aspect ratio 4:3, high resolution. |
+| thesis-ai.png (v2) | Thesis · Applied AI (4:3) | Inside a parcel sorting warehouse in Mexico City: in the foreground, a hand holds up a tablet whose screen fills the upper half of the frame and shows an abstract operations dashboard, glowing route lines over a dark map, a few simple bar charts and status cards, all illegible. Behind, out of focus, conveyor belts, shelves of boxes and two workers in high-visibility vests. The tablet is the subject, sharp, slightly angled, its top edge near the top of the frame with a little headroom. Cool blue light from the screen against warm warehouse light. Photorealistic documentary photograph, 35mm lens, slightly muted colors with small accents of orange and blue. No logos, no brand names, no readable text, no watermark. Aspect ratio 4:3, high resolution. |

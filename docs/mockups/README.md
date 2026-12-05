@@ -38,7 +38,7 @@ Basado en la referencia de BTO Digital que pasó el usuario.
 
 - **Encabezado centrado:** título serif con "inside." en cursiva cobre claro y una línea de datos debajo (etapa · ticket · geografía). Reemplaza la fila de `dl` anterior.
 - **Tarjetas:** 420×540 en desktop y 300×420 en móvil, con radio de 16 px. La foto va a color natural.
-  - **Color solo abajo:** degradado del color de la línea, 100 % al pie, 78 % al 26 % de la altura y 0 % al 70 %. Los colores son verde `#2F6151`, cobre `#8E4A2A` y cobalto `#2A438C`, con contraste AA para el texto blanco sobre ellos.
+  - **Color solo abajo:** degradado del color de la línea, 100 % al pie, 78 % al 26 % de la altura y 0 % al 70 %. Los colores son verde `#22473B`, cobre `#6B3620` y cobalto `#1E2F66`. Encima va una sombra neutra (navy al 45 % que se apaga a la mitad) y el texto lleva `text-shadow`, para separar el texto de la foto sin cortarla.
   - **Desenfoque solo detrás del texto:** `backdrop-filter: blur(10px)` con una máscara que lo desvanece hacia arriba (opaco hasta el 28 %, nada desde el 58 %).
   - **Sujeto que sale de la tarjeta:** un PNG/WebP recortado con `rembg` (modelo `isnet-general-use`) se coloca exactamente sobre la foto. Solo se ve la franja de 64–84 px sobre el borde superior, más 16 px de solape. La capa sigue la curva de las esquinas redondeadas con `clip-path`. Cada tarjeta trae su encuadre (`w/h/t/l/p`) calculado desde la silueta del recorte.
 - **Hover y foco (`:focus-within`):** la tarjeta sube 14 px con una sombra más profunda, el desenfoque baja a 3 px, el color baja al 82 % y **recién ahí aparece "Pitch us"**. En pantallas táctiles (`hover: none`) el botón se ve siempre. Con `prefers-reduced-motion` no hay transiciones.
