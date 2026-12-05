@@ -214,8 +214,35 @@
       </article>
     </div>
   </section>
-  <section id="faq"></section>
-  <section id="pitch"></section>
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="faq-head"><p class="kick">FAQ</p><h2 class="serif" id="faq-title">Before you send it.</h2></div>
+    <div class="faq-list">
+      <details><summary><span>Do you lead rounds?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>No. We co-invest alongside a lead and move on their terms.</p></details>
+      <details><summary><span>Do you invest outside the U.S.?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>We invest in U.S. companies, usually Delaware C-corps, whose teams and customers are in Latin America.</p></details>
+      <details><summary><span>What do you need to see in a deck?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>The customer, the problem in their words, what you have shipped, and what the money buys.</p></details>
+      <details><summary><span>How fast do you decide?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>A first call within two weeks, and a decision about six weeks after your pitch.</p></details>
+      <details><summary><span>Do you take board seats?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>No. We help when asked and stay out of the way otherwise.</p></details>
+      <details><summary><span>Where does your money come from?</span><svg class="plus" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.6"/></svg></summary><p>Only from our members’ own capital. We have no outside investors.</p></details>
+    </div>
+  </section>
+  <section id="pitch" class="pitch" aria-labelledby="pitch-title">
+    <div class="pitch-card">
+      <p class="kick">Pitch us</p>
+      <h2 class="serif" id="pitch-title">Send your pitch.</h2>
+      <!-- shortcut: no submission yet (user, 2026-12-05); wire Netlify Forms here later. type="button" keeps Enter from sending the details in the URL -->
+      <form class="pitch-form" name="pitch">
+        <label class="field">Name<input type="text" name="name" autocomplete="name"></label>
+        <label class="field">Work email<input type="email" name="email" autocomplete="email"></label>
+        <label class="field">Company<input type="text" name="company" autocomplete="organization"></label>
+        <label class="field">Deck link<input type="url" name="deck" placeholder="https://" autocomplete="url"></label>
+        <label class="field">Sector<select name="sector"><option>Mobility &amp; energy</option><option>Fintech infrastructure</option><option>Applied AI</option><option>Other</option></select></label>
+        <label class="field">Stage<select name="stage"><option>Pre-seed</option><option>Seed</option></select></label>
+        <label class="field wide">What you build, in three lines<textarea name="summary" rows="4"></textarea></label>
+        <button class="btn wide" type="button">Send pitch</button>
+      </form>
+      <p class="note">We reply within two weeks. We use your details only to review your pitch; see the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
 </main>
 </body>
 </html>

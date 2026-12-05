@@ -79,11 +79,13 @@ a:hover{color:var(--copper-deep)}
 
 /* Form fields (hero and pitch form) */
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--slate)}
-.field input{width:100%;height:50px;padding:0 14px;font:400 16px/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--stone);border-radius:3px;transition:border-color .2s var(--ease)}
-.field input::placeholder{color:#7A8296}
-.field input:hover{border-color:var(--slate)}
-.field input:focus-visible{outline:2px solid var(--copper);outline-offset:1px;border-color:var(--ink)}
-.field input:user-invalid{border-color:var(--copper-deep)}
+.field :is(input,select,textarea){width:100%;height:50px;padding:0 14px;font:400 16px/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--stone);border-radius:3px;transition:border-color .2s var(--ease)}
+.field :is(input,textarea)::placeholder{color:#7A8296}
+.field select{appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%2313213A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.field textarea{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.field :is(input,select,textarea):hover{border-color:var(--slate)}
+.field :is(input,select,textarea):focus-visible{outline:2px solid var(--copper);outline-offset:1px;border-color:var(--ink)}
+.field :is(input,textarea):user-invalid{border-color:var(--copper-deep)}
 
 /* Hero */
 .hero-copy{padding:40px var(--gutter) 36px}
@@ -357,4 +359,46 @@ a:hover{color:var(--copper-deep)}
   .bc .mark svg{width:20px;height:20px}
   .bc .bio{font-size:13px}
   .ph{width:56px;height:56px}
+}
+
+/* FAQ */
+.faq{padding:72px var(--gutter)}
+.faq h2{margin:12px 0 24px;font-size:30px;line-height:1.12}
+.faq-list{border-bottom:1px solid var(--stone)}
+.faq details{padding:18px 0;border-top:1px solid var(--stone)}
+.faq summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--copper-deep)}
+.faq .plus{flex:none;color:var(--copper);transition:rotate .3s var(--ease)}
+.faq details[open] .plus{rotate:45deg}
+.faq details p{margin-top:12px;max-width:620px;font-size:15px;line-height:1.6;color:var(--slate)}
+@media (prefers-reduced-motion:reduce){.faq .plus{transition:none}}
+@media (min-width:1024px){
+  .faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:128px var(--gutter)}
+  .faq-head{grid-column:1/5}
+  .faq h2{margin:16px 0 0;font-size:48px;line-height:1.1}
+  .faq-list{grid-column:6/13}
+  .faq details{padding:22px 0}
+  .faq summary{gap:16px;font-size:19px}
+  .faq details p{margin-top:14px;font-size:16px}
+}
+
+/* Pitch form */
+.pitch{padding:48px 16px;background:var(--table)}
+.pitch-card{max-width:800px;margin:0 auto;padding:28px 20px;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(19,33,58,.06)}
+.pitch h2{margin:10px 0 22px;font-size:30px;line-height:1.12}
+.pitch-form{display:flex;flex-direction:column;gap:14px}
+.pitch-form .btn{height:56px;font-size:16px}
+.pitch .note{margin-top:14px;font-size:13px}
+@media (min-width:600px){
+  .pitch{padding:96px var(--gutter)}
+  .pitch-card{padding:48px}
+  .pitch-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .pitch-form .wide{grid-column:1/-1}
+  .pitch .note{margin-top:16px;font-size:14px}
+}
+@media (min-width:1024px){
+  .pitch{padding:120px var(--gutter)}
+  .pitch-card{padding:56px}
+  .pitch h2{margin:14px 0 32px;font-size:44px;line-height:1.1}
 }
