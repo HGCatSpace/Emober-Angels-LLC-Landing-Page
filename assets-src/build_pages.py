@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / "site"
 PAGES = ROOT / "assets-src" / "pages"
-BASE = "https://emoberangels.com/"
+BASE = "https://emober-angels.lat/"
 
 
 def block(html: str, pattern: str) -> str:
@@ -22,15 +22,16 @@ def build(src: Path, header: str, footer: str) -> str:
     title = block(text, r"<!-- title: (.*?) -->")
     description = block(text, r"<!-- description: (.*?) -->")
     main = block(text, r"(<main.*</main>)")
-    canonical = "" if src.stem == "404" else f'\n<link rel="canonical" href="{BASE}{src.name}">'
+    # Cloudflare Pages serves /privacy for privacy.html (and redirects the .html URL), so canonical URLs drop the extension
+    canonical = "" if src.stem == "404" else f'\n<link rel="canonical" href="{BASE}{src.stem}">'
+    robots = '\n<meta name="robots" content="noindex">' if src.stem == "404" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{description}">
-<meta name="robots" content="noindex">{canonical}
+<meta name="description" content="{description}">{robots}{canonical}
 <meta name="theme-color" content="#13213A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emober Angels">
