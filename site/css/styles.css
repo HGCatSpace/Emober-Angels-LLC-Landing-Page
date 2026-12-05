@@ -152,8 +152,9 @@ a:hover{color:var(--copper-deep)}
 .section-head{max-width:920px;margin:0 auto;padding:0 var(--gutter);text-align:center}
 .section-head h2{margin-top:14px;font-size:clamp(32px,2.9vw + 18px,60px);line-height:1.1;text-wrap:balance}
 .section-head h2 em{font-style:italic;color:var(--copper-deep)}
+.section-head .sub{margin-top:16px;font-size:16px;line-height:1.5;color:var(--slate);text-wrap:pretty}
 .section-head .rule{display:block;width:44px;height:2px;margin:24px auto 0;background:var(--copper)}
-@media (min-width:1024px){.section-head h2{margin-top:18px;line-height:1.08}.section-head .rule{width:56px;margin-top:32px}}
+@media (min-width:1024px){.section-head h2{margin-top:18px;line-height:1.08}.section-head .sub{margin-top:22px;font-size:20px}.section-head .rule{width:56px;margin-top:32px}}
 
 /* About */
 .about{padding-top:80px}
@@ -223,7 +224,7 @@ a:hover{color:var(--copper-deep)}
 /* Thesis: a looping, snapping carousel. Each card's photo framing comes from its inline --m* (mobile) and --d* (desktop) values */
 .thesis{padding:72px 0;background:var(--ink);color:var(--paper)}
 .thesis .kick,.thesis .section-head h2 em{color:var(--copper-light)}
-.thesis .sub{margin-top:16px;font-size:16px;color:var(--mist);text-wrap:balance}
+.thesis .sub{color:var(--mist)}
 .carousel{position:relative;--cw:300px;--ch:420px;--room:80px}
 .track{display:flex;gap:12px;padding:var(--room) 20px 20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
@@ -262,7 +263,6 @@ a:hover{color:var(--copper-deep)}
 .dots i[data-on]{width:22px;background:var(--copper-light)}
 @media (min-width:1024px){
   .thesis{padding:128px 0 120px}
-  .thesis .sub{margin-top:22px;font-size:20px}
   .carousel{--cw:420px;--ch:540px;--room:110px}
   .track{gap:16px;padding:var(--room) 0 24px;scroll-padding-inline:0}
   .tcard{--w:var(--dw);--t:var(--dt);--l:var(--dl);--p:var(--dp);scroll-snap-align:center}
@@ -302,4 +302,59 @@ a:hover{color:var(--copper-deep)}
   .lookfor{margin-top:80px;padding:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;font-size:17px}
   .lookfor h3{font-size:26px}
   .lookfor ul{grid-column:2/5;gap:32px}
+}
+
+/* Team: business cards lying on the table. Shadows sit in the card's own plane, so at rest they read as cast on the table */
+.team{padding:72px var(--gutter) 88px;background:var(--table);overflow:clip}
+.cards{margin-top:56px;display:flex;flex-direction:column;align-items:flex-start;gap:52px}
+.bslot{position:relative;flex:none;width:320px;height:188px;--rule:14px;--pad:16px}
+.bc{position:absolute;inset:0;border-radius:6px;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.bc.back{display:flex;justify-content:flex-end;align-items:flex-start;padding:var(--pad);background:var(--ink);color:var(--paper);
+  transform:translate(24px,-18px) rotate(4deg);box-shadow:0 1px 0 rgba(0,0,0,.3),6px 10px 14px -6px rgba(19,33,58,.3)}
+.bc.back svg{width:26px;height:26px}
+.bc.back::after{content:"";position:absolute;right:16px;top:50px;width:48px;height:2px;background:var(--copper)}
+.bc.front{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--paper);
+  transform:rotate(-2deg);box-shadow:0 1px 0 rgba(19,33,58,.22),0 2px 3px rgba(19,33,58,.16),6px 12px 16px -6px rgba(19,33,58,.34),16px 28px 36px -14px rgba(19,33,58,.24)}
+.bc.front::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(0,0,0,0) 70%,rgba(19,33,58,.06))}
+.bc .l{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--pad) calc(var(--rule) + 14px);background:var(--ink);color:var(--paper)}
+.bc .r{position:relative;display:flex;flex-direction:column;padding:var(--pad)}
+.bc .l::after,.bc .r::after{content:"";position:absolute;left:0;right:0;bottom:var(--rule)}
+.bc .l::after{height:3px;background:var(--copper)}
+.bc .r::after{height:2px;background:var(--ink)}
+.bc h3{font-size:16px;line-height:1.15;font-weight:600}
+.bc .role{margin-top:6px;font-size:9px;color:var(--copper-light)}
+.bc .mark{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.08em}
+.bc .mark svg{width:18px;height:18px}
+.bc .bio{margin-top:12px;font-size:12px;line-height:1.45;color:var(--slate)}
+.ph{display:grid;place-items:end center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
+.ph svg{width:82%;height:82%}
+/* touch and narrow screens: each card turns to face you as it scrolls to the middle of the screen */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+  .bc.front{animation:face linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+  @keyframes face{from{transform:perspective(1000px) rotateX(36deg) rotateZ(-10deg)}to{transform:rotate(-2deg)}}
+}}
+@media (prefers-reduced-motion:reduce){.bc{transition:none}}
+@media (min-width:600px){.cards{flex-flow:row wrap;justify-content:center;gap:64px 40px}}
+@media (min-width:1024px){
+  .team{padding:128px var(--gutter) 152px}
+  .cards{margin-top:104px}
+}
+/* desktop with a pointer: the cards lie tilted on the table and turn to face you on hover */
+@media (min-width:1280px) and (hover:hover){
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;justify-items:center}
+  .bslot{width:380px;height:224px;--rule:18px;--pad:22px}
+  .bc{--tilt:perspective(1300px) rotateX(36deg) rotateZ(-10deg)}
+  .bc.front{animation:none;transform:var(--tilt);box-shadow:0 1px 0 rgba(19,33,58,.22),0 2px 3px rgba(19,33,58,.16),10px 16px 18px -6px rgba(19,33,58,.34),28px 44px 50px -14px rgba(19,33,58,.24)}
+  .bc.back{padding:20px;transform:var(--tilt) translate(46px,-36px) rotate(8deg);box-shadow:0 1px 0 rgba(0,0,0,.3),8px 12px 16px -6px rgba(19,33,58,.32),22px 34px 40px -14px rgba(19,33,58,.2)}
+  .bc.back svg{width:32px;height:32px}
+  .bc.back::after{right:20px;top:58px;width:64px}
+  .bslot:hover{z-index:2}
+  .bslot:hover .front{transform:perspective(1300px) translateY(-22px) scale(1.07);box-shadow:0 2px 4px rgba(19,33,58,.16),0 28px 46px -16px rgba(19,33,58,.48),0 64px 96px -40px rgba(19,33,58,.34)}
+  .bslot:hover .back{transform:var(--tilt) translate(78px,-50px) rotate(12deg)}
+  .bc h3{font-size:19px}
+  .bc .role{font-size:10px}
+  .bc .mark{font-size:11px}
+  .bc .mark svg{width:20px;height:20px}
+  .bc .bio{font-size:13px}
+  .ph{width:56px;height:56px}
 }
