@@ -160,7 +160,7 @@ a:hover{color:var(--copper-deep)}
 
 /* About */
 .about{padding-top:80px}
-.window{margin:48px 12px 0;border-radius:10px;overflow:clip;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
+.window{view-timeline:--win;margin:48px 12px 0;border-radius:10px;overflow:clip;background:#0E0E10;box-shadow:0 0 0 1px rgba(19,33,58,.14),0 2px 6px rgba(19,33,58,.08),0 40px 80px -30px rgba(19,33,58,.45)}
 .chrome{position:relative;height:34px;display:flex;align-items:center;gap:22px;padding:0 12px;background:linear-gradient(#EFEDE8,#E4E1DA);border-bottom:1px solid var(--stone)}
 .lights{display:flex;gap:5px}
 .lights i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
@@ -168,24 +168,43 @@ a:hover{color:var(--copper-deep)}
 .arrows{display:none;gap:14px}
 .address{position:absolute;left:50%;top:50%;translate:-50% -50%;width:200px;height:21px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;background:#F8F7F4;box-shadow:inset 0 0 0 1px #D9D6CE;font-size:11px;color:var(--slate)}
 .shot{padding:22px 20px}
+/* The window scrolls inside, like a real browser, so the section stays about one screen tall */
+.viewport{max-height:min(82svh,760px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#00E1BB #0E0E10}
+.viewport:focus-visible{outline:3px solid #00E1BB;outline-offset:-3px}
 .pane{padding:40px 20px;overflow:clip} /* clip, not hidden: hidden makes a scroll container and view() would track it instead of the page */
 .pane-mission{background:#7200A6;color:#fff}
 .pane-vision{background:#FFB400;color:#000}
+.pane-promise{background:#E4002B;color:#fff}
 /* MOBI guest type: Archivo condensed and Permanent Marker stand in for Acumin Variable and Darkness Rising */
 .tape{display:inline-block;padding:10px 22px 8px;font:400 26px/1 "Permanent Marker",cursive;letter-spacing:.04em;text-transform:uppercase;color:#000;rotate:-2deg;clip-path:polygon(0 14%,4% 0,10% 9%,17% 1%,25% 8%,34% 0,43% 7%,52% 1%,61% 9%,70% 0,79% 7%,88% 1%,95% 8%,100% 0,98% 52%,100% 100%,93% 91%,85% 100%,76% 92%,67% 100%,58% 93%,48% 100%,39% 92%,30% 100%,21% 93%,12% 100%,5% 91%,0 100%,2% 50%)}
 .pane-mission .tape{background:#00E1BB}
 .pane-vision .tape{background:#fff;rotate:1.5deg}
-.moto{margin-top:20px;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:84%;font-weight:650;font-size:clamp(27px,2.65vw,38px);line-height:1.15}
+.pane-promise .tape{background:#FFB400;rotate:-1deg}
+.moto{text-wrap:balance;margin-top:20px;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:84%;font-weight:650;font-size:clamp(27px,2.65vw,38px);line-height:1.15}
 .scribble{position:relative;white-space:nowrap}
 .scribble svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em}
 .mframe{position:relative;filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
 .mframe .mat{height:100%;padding:10px;background:#fff;clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
-.mframe img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.mframe img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
 .mframe .corner{position:absolute;width:96px;height:96px;fill:none;stroke:#00E1BB;stroke-width:3}
 .mframe .c1{left:-12px;top:-12px}.mframe .c2{right:-12px;bottom:-12px;rotate:180deg}
+/* MOBI subscription (black band) and promise (white band), below the photo and panes */
+.kit-copy{padding:44px 20px 8px;color:#fff}
+.kit .tape{background:#FFB400;white-space:nowrap;font-size:clamp(20px,5.6vw,26px)}
+.kit-list{list-style:none;margin:24px 0 0;padding:0;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:90%;font-weight:600;font-size:19px}
+.kit-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
+.kit-list li::before{content:"";flex:none;width:9px;height:9px;border:solid #00E1BB;border-width:2.5px 2.5px 0 0;rotate:45deg}
+.kit .mframe img{object-position:50% 50%}
+.promise{padding:44px 20px 36px;background:#fff;color:#000}
+.commit{list-style:none;margin:0;padding:0}
+.commit li{padding:14px 0;border-top:2px solid #000;font-size:16px;line-height:1.45;color:#2A2A2A}
+.commit b{display:block;margin-bottom:4px;font:700 22px/1.1 Archivo,"Arial Narrow",sans-serif;font-stretch:90%;color:#7200A6}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.sign img{width:132px;height:auto}
+.sign span{font:400 22px/1.2 "Permanent Marker",cursive;rotate:-2deg}
 /* Scroll-driven ride: bursts in from the left and brakes, holds, then accelerates out to the right (the way the bike faces) */
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
-  .ride{animation:ride linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .ride{animation:ride linear both;animation-timeline:--win;animation-range:cover 0% cover 100%}
   @keyframes ride{0%{transform:translateX(-70%) scale(.86);opacity:0;animation-timing-function:cubic-bezier(.12,.9,.25,1)}38%,62%{transform:none;opacity:1}62%{animation-timing-function:cubic-bezier(.75,0,.88,.1)}100%{transform:translateX(70%) scale(.86);opacity:0}}
 }}
 .pledges{padding:48px var(--gutter) 72px}
@@ -198,6 +217,7 @@ a:hover{color:var(--copper-deep)}
 @media (min-width:600px){
   .window{margin-inline:var(--gutter)}
   .panes{display:grid;grid-template-columns:1fr 1fr}
+  .pane-promise{grid-column:1/-1}
   .pledges ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .pledges li{flex-direction:column;gap:8px;padding:4px 24px;border-top:0;border-left:1px solid var(--stone)}
 }
@@ -213,7 +233,17 @@ a:hover{color:var(--copper-deep)}
   .shot .mframe,.shot picture{height:100%}
   .shot img{height:100%;aspect-ratio:auto}
   .panes{display:flex;flex-direction:column}
-  .pane{flex:1;min-height:380px;display:flex;flex-direction:column;justify-content:center;padding:64px clamp(40px,4.45vw,64px) 56px}
+  .viewport{max-height:min(82svh,651px)} /* first view: the photo and the three panes */
+  .kit{display:grid;grid-template-columns:2fr 1fr;align-items:center}
+  .kit-copy{padding:64px 0 64px clamp(40px,4.45vw,64px)}
+  .kit-list{font-size:22px}
+  .promise{padding:56px clamp(40px,4.45vw,64px) 48px}
+  .commit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .sign{justify-content:space-between;margin-top:48px;padding-top:28px;border-top:1px solid #E5E5E5}
+  .sign img{width:168px}
+  .sign span{font-size:30px}
+  .stage .shot{contain:size} /* the three panes set the row height; the photo crops to fill it */
+  .pane{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(40px,4.45vw,64px) 36px}
   .moto{margin-top:26px;line-height:1.12}
   .pledges{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding:72px var(--gutter) 128px}
   .pledges h3{grid-column:1/4;font-size:30px;line-height:1.15}
