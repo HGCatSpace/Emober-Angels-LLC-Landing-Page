@@ -32,8 +32,15 @@ def build(src: Path, header: str, footer: str) -> str:
 <meta name="description" content="{description}">
 <meta name="robots" content="noindex">{canonical}
 <meta name="theme-color" content="#13213A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emober Angels">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{BASE}og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
