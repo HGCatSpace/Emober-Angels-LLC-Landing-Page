@@ -219,3 +219,59 @@ a:hover{color:var(--copper-deep)}
   .pledges .n{font-size:18px}
   .pledges .t{font-size:19px}
 }
+
+/* Thesis: a looping, snapping carousel. Each card's photo framing comes from its inline --m* (mobile) and --d* (desktop) values */
+.thesis{padding:72px 0;background:var(--ink);color:var(--paper)}
+.thesis .kick,.thesis .section-head h2 em{color:var(--copper-light)}
+.thesis .sub{margin-top:16px;font-size:16px;color:var(--mist);text-wrap:balance}
+.carousel{position:relative;--cw:300px;--ch:420px;--room:80px}
+.track{display:flex;gap:12px;padding:var(--room) 20px 20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline-offset:-4px}
+.tcard{--w:var(--mw);--t:var(--mt);--l:var(--ml);--p:var(--mp);
+  flex:none;position:relative;width:var(--cw);height:var(--ch);scroll-snap-align:start;transition:transform .55s var(--ease)}
+.tcard img{position:absolute;max-width:none;width:var(--w);height:auto;left:var(--l)}
+.tcard .clip{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--c);box-shadow:0 12px 30px -14px rgba(0,0,0,.55);transition:box-shadow .55s var(--ease)}
+.tcard .clip img{top:var(--t);-webkit-mask-image:linear-gradient(to top,transparent,#000 70px);mask-image:linear-gradient(to top,transparent,#000 70px)}
+/* color only at the bottom, plus an inner black shade under the text */
+.tcard .tint{position:absolute;inset:0;box-shadow:inset 0 -110px 80px -40px rgba(0,0,0,.55);background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 22%,rgba(0,0,0,.12) 40%,rgba(0,0,0,0) 55%),linear-gradient(to top,var(--c) 0%,color-mix(in srgb,var(--c) 88%,transparent) 30%,transparent 72%);transition:opacity .55s}
+/* blur only behind the text, fading out upward */
+.tcard .blur{position:absolute;inset:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);transition:backdrop-filter .55s,-webkit-backdrop-filter .55s}
+/* the cut-out subject breaks the top edge; it overlaps 16px into the card, cut to the card's rounded corners */
+.tcard .pop{position:absolute;left:0;right:0;top:calc(-1 * var(--p));height:calc(var(--p) + 16px);overflow:hidden;pointer-events:none;clip-path:polygon(0 0,100% 0,100% var(--p),calc(100% - 5px) calc(var(--p) + 1px),calc(100% - 11px) calc(var(--p) + 5px),calc(100% - 15px) calc(var(--p) + 11px),calc(100% - 16px) calc(var(--p) + 16px),calc(100% - 16px) 100%,16px 100%,16px calc(var(--p) + 16px),15px calc(var(--p) + 11px),11px calc(var(--p) + 5px),5px calc(var(--p) + 1px),0 var(--p))}
+.tcard .pop img{top:calc(var(--t) + var(--p))}
+.tcard .body{position:absolute;left:22px;right:22px;bottom:22px;display:flex;flex-direction:column;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 18px rgba(0,0,0,.35)}
+.tcard h3{font-size:26px;line-height:1.08;font-weight:600}
+.tcard .body p{margin-top:12px;max-width:330px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
+.pill{align-self:flex-end;display:inline-flex;align-items:center;height:40px;margin-top:20px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;text-shadow:none;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease)}
+.pill:hover{background:var(--paper);color:var(--ink)}
+.tcard:hover,.tcard:focus-within{transform:translateY(-14px)}
+.tcard:hover .clip,.tcard:focus-within .clip{box-shadow:0 34px 56px -22px rgba(0,0,0,.65)}
+.tcard:hover .blur,.tcard:focus-within .blur{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tcard:hover .tint,.tcard:focus-within .tint{opacity:.82}
+.tcard:hover .pill,.tcard:focus-within .pill{opacity:1;transform:none}
+@media (hover:none){.pill{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tcard,.pill{transition:none}}
+.arrow{position:absolute;z-index:2;top:calc(var(--room) + var(--ch) / 2);translate:0 -50%;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(246,245,241,.82);color:var(--ink);box-shadow:0 6px 16px -6px rgba(0,0,0,.45);cursor:pointer;transition:background .2s}
+.arrow:hover{background:var(--paper)}
+.arrow svg{width:18px;height:18px}
+.arrow.prev{left:10px;display:none}
+.arrow.next{right:10px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#4A5672;transition:width .3s var(--ease),background .3s}
+.dots i[data-on]{width:22px;background:var(--copper-light)}
+@media (min-width:1024px){
+  .thesis{padding:128px 0 120px}
+  .thesis .sub{margin-top:22px;font-size:20px}
+  .carousel{--cw:420px;--ch:540px;--room:110px}
+  .track{gap:16px;padding:var(--room) 0 24px;scroll-padding-inline:0}
+  .tcard{--w:var(--dw);--t:var(--dt);--l:var(--dl);--p:var(--dp);scroll-snap-align:center}
+  .tcard .body{left:32px;right:32px;bottom:32px}
+  .tcard h3{font-size:34px}
+  .tcard .body p{font-size:16px}
+  .arrow{width:52px;height:52px}
+  .arrow svg{width:22px;height:22px}
+  .arrow.prev{display:grid;left:36px}
+  .arrow.next{right:36px}
+  .dots{display:none}
+}

@@ -19,3 +19,47 @@ if (toggle && nav) {
   });
   mobile.addEventListener('change', () => setOpen(false));
 }
+
+// Thesis carousel: native scroll-snap does swipe and keyboard; this adds the arrows, the dots and the loop.
+// The track holds clones at both ends; when one settles in the snap position we jump to its real twin.
+const track = document.getElementById('thesis-track');
+if (track) {
+  const cards = [...track.children];
+  const real = cards.filter((c) => !c.inert);
+  const dots = [...document.querySelectorAll('.dots i')];
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  // scrollLeft at which a card sits in its snap position (start on small screens, center on desktop)
+  const snapLeft = (c) => getComputedStyle(c).scrollSnapAlign.includes('center')
+    ? c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2
+    : c.offsetLeft - (parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0);
+  const current = () => cards.reduce((a, b) =>
+    Math.abs(snapLeft(b) - track.scrollLeft) < Math.abs(snapLeft(a) - track.scrollLeft) ? b : a);
+  const show = (c, behavior = 'instant') => track.scrollTo({ left: snapLeft(c), behavior });
+
+  let target = null; // card an arrow is moving to, so fast clicks add up
+
+  function settle() {
+    target = null;
+    const c = current();
+    const i = Number(c.dataset.i);
+    if (c.inert) show(real[i]);
+    dots.forEach((d, n) => d.toggleAttribute('data-on', n === i));
+  }
+
+  // settle first so a late scrollend from the previous move cannot snap us back mid-scroll
+  function go(dir) {
+    const from = target ?? (settle(), current());
+    const i = Math.min(Math.max(cards.indexOf(from) + dir, 0), cards.length - 1);
+    target = cards[i];
+    show(target, smooth);
+  }
+  document.querySelector('.arrow.prev').addEventListener('click', () => go(-1));
+  document.querySelector('.arrow.next').addEventListener('click', () => go(1));
+
+  if ('onscrollend' in window) track.addEventListener('scrollend', settle);
+  else { let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settle, 150); }); }
+
+  // desktop opens on the middle line so all three show; small screens open on the first
+  show(real[matchMedia('(min-width: 1024px)').matches ? 1 : 0]);
+}

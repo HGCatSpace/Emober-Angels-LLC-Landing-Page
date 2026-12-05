@@ -12,11 +12,19 @@ OUT = Path(__file__).parent.parent / "site" / "img"
 JOBS = {
     "hero-road.png": (960, 1536),
     "about-lima-rider.png": (800, 1672),
+    # Thesis cards: shown at fixed framings (DESIGN.md), so one full-size file each
+    "thesis-mobility.png": (1448,),
+    "thesis-mobility-cutout.webp": (1448,),
+    "thesis-fintech.png": (1200,),
+    "thesis-fintech-cutout.webp": (1200,),
+    "thesis-ai.png": (1200,),
+    "thesis-ai-cutout.webp": (1200,),
 }
 
 
 def build(name: str, widths: tuple[int, ...]) -> list[Path]:
-    im = Image.open(SRC / name).convert("RGB")
+    im = Image.open(SRC / name)
+    im = im.convert("RGBA" if "A" in im.getbands() else "RGB")  # cut-outs keep their transparency
     stem, made = Path(name).stem, []
     for w in widths:
         w = min(w, im.width)
