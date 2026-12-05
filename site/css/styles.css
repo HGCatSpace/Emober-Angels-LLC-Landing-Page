@@ -436,6 +436,7 @@ a:hover{color:var(--copper-deep)}
 .lost p{max-width:480px}
 .lost .btn{margin-top:28px}
 
-/* Below the first screen: skip rendering (and the images and fonts it would pull) until a section nears the viewport.
-   'auto' remembers each section's real size once rendered, so scrolling and anchor jumps stay steady. */
-main > section:not(.hero),.site-footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* Thesis renders (and pulls its six photos) only when it nears the viewport, so they don't compete with the hero.
+   Only this section, with its measured height as the estimate: a wrong estimate makes smooth anchor jumps land off target. */
+.thesis{content-visibility:auto;contain-intrinsic-size:auto 730px} /* content box: measured height minus padding */
+@media (min-width:1024px){.thesis{contain-intrinsic-size:auto 922px}}
