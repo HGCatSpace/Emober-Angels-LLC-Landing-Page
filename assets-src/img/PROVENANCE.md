@@ -10,7 +10,9 @@ No muestran personas, lugares ni empresas reales; son escenas ilustrativas, no c
 | thesis-fintech.png | Thesis · Fintech infrastructure (4:3) | Daylight at a fruit market in Bogotá, Colombia: a vendor holds up a phone to receive a QR code payment from a customer. Hands and phone in focus, faces out of focus or out of frame, saturated fruit colors. Photorealistic documentary photograph, natural light, 35mm lens. No logos, no brand names, no readable text, no watermark. Aspect ratio 4:3, high resolution. |
 | thesis-ai.png | Thesis · Applied AI (4:3) | A small logistics office in Mexico City: a dispatcher works at a laptop showing an illegible route map, parcels on metal shelves behind, warm afternoon light through a window. Photorealistic documentary photograph, 35mm lens, slightly muted colors with small accents of orange and blue. No logos, no brand names, no readable text, no watermark. Aspect ratio 4:3, high resolution. |
 
-## Pendientes (dirección profesional, paleta navy y cobre)
+## Dirección profesional (paleta navy y cobre)
+
+hero-road.png: generada por el usuario el 2026-12-05 (1536×1024). La about v2 sigue pendiente.
 
 | Archivo | Uso | Prompt |
 |---|---|---|

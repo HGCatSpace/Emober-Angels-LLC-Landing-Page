@@ -16,7 +16,7 @@ a{color:#13213A}a:hover{color:#9A512E}
 .serif{font-family:"Source Serif 4",Georgia,serif;font-weight:500;letter-spacing:-.01em}
 .kick{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9A512E}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#55607A}
-.field input,.field select,.field textarea{font:inherit;font-weight:400;font-size:16px;color:#13213A;border:1px solid #CFCBC1;border-radius:3px;padding:0 14px;height:50px;background:#fff;box-sizing:border-box}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-weight:400;font-size:16px;color:#13213A;border:1px solid #CFCBC1;border-radius:3px;padding:0 14px;height:50px;background:#fff;box-sizing:border-box}
 .btn{height:50px;padding:0 22px;background:#13213A;color:#F6F5F1;border:0;border-radius:3px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tag{position:absolute;transform:translate(-50%,-100%);background:#F6F5F1;border-radius:2px;text-align:center;white-space:nowrap;color:#13213A}
 .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:#B0613A}
@@ -36,20 +36,19 @@ details summary{cursor:pointer;list-style:none}
 <h1 class="serif" style="margin:20px 0 0;font-size:60px;line-height:1.06">Early checks for founders building what Latin America runs on.</h1>
 <p style="margin:24px 0 0;font-size:19px;line-height:1.5;color:#55607A;max-width:540px">Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI. Our own capital, $25K–$100K per company.</p>
 <form name="pitch-quick" style="display:flex;gap:10px;margin-top:36px;align-items:flex-end">
-<label class="field" style="flex:1">Work email<input type="email" placeholder="you@company.com"></label>
-<label class="field" style="flex:1">Deck link<input type="url" placeholder="https://"></label>
+<label class="field" style="flex:1;min-width:0">Work email<input type="email" placeholder="you@company.com"></label>
+<label class="field" style="flex:1;min-width:0">Deck link<input type="url" placeholder="https://"></label>
 <button type="button" class="btn">Send pitch</button>
 </form>
 <p style="margin:14px 0 0;font-size:14px;color:#55607A">We reply to every pitch within two weeks.</p>
 </div>
-<!-- Hero photo: a real road to the horizon. Vanishing point at 50% x, horizon at ~34% y. Swap the placeholder for the generated image. -->
+<!-- Hero photo: vanishing point at ~51% x, horizon at ~364px. Tags sit on the center line. -->
 <div style="position:relative;overflow:hidden;background:#DCD8CE">
-<svg aria-hidden="true" viewBox="0 0 680 760" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M340 258 70 760M340 258 610 760" stroke="#B8B2A5" stroke-width="1" fill="none"/><path d="M0 258H680" stroke="#C9C4B8" stroke-width="1"/></svg>
-<p style="position:absolute;left:24px;bottom:20px;margin:0;font-size:12px;color:#7A7468">Placeholder · hero photo pending (prompt in assets-src/img/PROVENANCE.md)</p>
-<div class="tag" style="left:50%;top:640px;padding:8px 14px"><div class="kick" style="font-size:10px">01 · Day 0</div><div class="serif" style="font-size:20px;font-weight:600">Pitch</div></div>
-<div class="tag" style="left:50%;top:430px;padding:6px 11px"><div class="kick" style="font-size:9px">02 · 2 weeks</div><div class="serif" style="font-size:16px;font-weight:600">First call</div></div>
-<div class="tag" style="left:50%;top:330px;padding:4px 9px"><div class="kick" style="font-size:8px">03 · 2–4 weeks</div><div class="serif" style="font-size:13px;font-weight:600">Diligence</div></div>
-<div style="position:absolute;left:50%;top:72px;transform:translateX(-50%);width:300px;background:#13213A;color:#F6F5F1;padding:22px 26px;box-sizing:border-box;border-radius:3px">
+<img src="/_blob/bd9bedcdc94632b553e1a2f1a2aec17e" alt="An empty road crosses the Andean high plateau toward snow-capped mountains at early morning" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div class="tag" style="left:50.9%;top:690px;padding:8px 14px"><div class="kick" style="font-size:10px">01 · Day 0</div><div class="serif" style="font-size:20px;font-weight:600">Pitch</div></div>
+<div class="tag" style="left:50.9%;top:540px;padding:6px 11px"><div class="kick" style="font-size:9px">02 · 2 weeks</div><div class="serif" style="font-size:16px;font-weight:600">First call</div></div>
+<div class="tag" style="left:50.9%;top:430px;padding:4px 9px"><div class="kick" style="font-size:8px">03 · 2–4 weeks</div><div class="serif" style="font-size:13px;font-weight:600">Diligence</div></div>
+<div style="position:absolute;left:50.9%;top:56px;transform:translateX(-50%);width:300px;background:#13213A;color:#F6F5F1;padding:22px 26px;box-sizing:border-box;border-radius:3px">
 <div class="kick" style="color:#D9A27E">04 · The check</div>
 <div class="serif" style="margin-top:6px;font-size:40px;white-space:nowrap">$25K–$100K</div>
 <div style="margin-top:6px;font-size:14px;color:#C6CBD6">Pre-seed and seed · our own capital</div>
