@@ -275,3 +275,31 @@ a:hover{color:var(--copper-deep)}
   .arrow.next{right:36px}
   .dots{display:none}
 }
+
+/* How we invest: a vertical timeline on phones, a line across the page from tablet up */
+.process{padding:72px var(--gutter)}
+.process h2{margin:12px 0 28px;font-size:30px;line-height:1.12;text-wrap:balance}
+.steps{list-style:none;margin:0 0 0 4px;padding:0 0 0 22px;display:flex;flex-direction:column;gap:28px;border-left:1px solid var(--stone)}
+.steps li{position:relative}
+.steps li::before{content:"";position:absolute;left:-27px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--copper)}
+.steps h3{margin-top:6px;font-size:22px;font-weight:600}
+.steps h3 + p{margin-top:6px;color:var(--slate)}
+.lookfor{margin-top:40px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;background:var(--table);border-radius:3px}
+.lookfor h3{font-size:21px;font-weight:600}
+.lookfor ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+@media (min-width:600px){
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0;margin:0;padding:0;border:0}
+  .steps li{padding:32px 24px 0 0;border-top:1px solid var(--stone)}
+  .steps li::before{left:0;top:-5px}
+  .lookfor ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+}
+@media (min-width:1024px){
+  .process{padding:128px var(--gutter)}
+  .process h2{margin:16px 0 64px;font-size:48px;line-height:1.1}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps h3{margin-top:12px;font-size:28px}
+  .steps h3 + p{margin-top:10px}
+  .lookfor{margin-top:80px;padding:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;font-size:17px}
+  .lookfor h3{font-size:26px}
+  .lookfor ul{grid-column:2/5;gap:32px}
+}
