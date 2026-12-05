@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Schibsted+Grotesk:wght@400..600&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:#13213A;-webkit-font-smoothing:antialiased}
 a{color:#13213A}a:hover{color:#9A512E}
@@ -27,6 +27,14 @@ a{color:#13213A}a:hover{color:#9A512E}
 .goal::after{content:"";position:absolute;inset:-1px;border:1px solid #D9A27E;border-radius:4px;opacity:0;pointer-events:none;animation:goal 3.6s cubic-bezier(.22,1,.36,1) 2.8s infinite}
 @keyframes goal{0%{opacity:0;transform:scale(1)}8%{opacity:.95;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.07,1.22)}}
 @media (prefers-reduced-motion:reduce){.tag,.goal::after{animation:none}}
+.moto{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+.moto-k{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.framed{border:8px solid #F6F5F1;outline:1px solid rgba(176,97,58,.7);outline-offset:-4px;box-shadow:0 22px 44px -18px rgba(19,33,58,.55),0 2px 4px rgba(19,33,58,.12);box-sizing:border-box}
+/* Scroll-driven ride: bursts in from the left and brakes, holds, then accelerates out to the right (the way the bike faces) */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+.ride{animation:ride linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+@keyframes ride{0%{transform:translateX(-70%) scale(.86);opacity:0;animation-timing-function:cubic-bezier(.12,.9,.25,1)}38%,62%{transform:none;opacity:1}62%{animation-timing-function:cubic-bezier(.75,0,.88,.1)}100%{transform:translateX(70%) scale(.86);opacity:0}}
+}}
 details summary{cursor:pointer;list-style:none}
 </style>
 </helmet>
@@ -69,14 +77,14 @@ details summary{cursor:pointer;list-style:none}
 <h2 class="serif" style="margin:14px 0 0;font-size:32px;line-height:1.12">An angel vehicle with one source of money: <em style="font-style:italic;color:#9A512E">ours.</em></h2>
 <span aria-hidden="true" style="display:block;width:44px;height:2px;background:#B0613A;margin:24px auto 0"></span>
 </header>
-<img src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="margin-top:48px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;display:block;filter:saturate(.72)">
-<div style="background:#13213A;color:#F6F5F1;padding:40px 20px">
-<p class="kick" style="margin:0;color:#D9A27E">Mission</p>
-<p class="serif" style="margin:12px 0 0;font-size:22px;line-height:1.35">Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p>
+<div style="margin-top:48px;background:#DCD8CE;padding:16px"><img class="framed" src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;display:block;filter:saturate(.72)"></div>
+<div style="background:#13213A;color:#F6F5F1;overflow:hidden;padding:40px 20px">
+<div class="ride"><p class="moto-k" style="margin:0;color:#D9A27E">Mission</p>
+<p class="moto" style="margin:12px 0 0;font-size:27px;line-height:1.15;font-weight:600">Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p></div>
 </div>
-<div style="background:#ECEAE3;padding:40px 20px">
-<p class="kick" style="margin:0">Vision</p>
-<p class="serif" style="margin:12px 0 0;font-size:22px;line-height:1.35">A region where good companies don't stall for lack of a first check.</p>
+<div style="background:#ECEAE3;overflow:hidden;padding:40px 20px">
+<div class="ride"><p class="moto-k" style="margin:0;color:#9A512E">Vision</p>
+<p class="moto" style="margin:12px 0 0;font-size:27px;line-height:1.15;font-weight:600">A region where good companies don't stall for lack of a first check.</p></div>
 </div>
 <div style="padding:48px 20px 72px">
 <h3 class="serif" style="margin:0;font-size:24px">Our own capital, only.</h3>
