@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Professional direction, three palettes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.cap{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1440px;background:#E9E8E4;padding:56px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px;color:#1B1D22">
+<h1 class="serif" style="margin:0;font-size:40px;font-weight:500">Professional direction · same hero, three palettes</h1>
+
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:16px"><span class="serif" style="font-size:28px;font-weight:600">{{o.id}} · {{o.name}}</span><span style="font-size:16px;color:#5B6070">{{o.note}}</span></div>
+<div style="position:relative;height:640px;overflow:hidden;background:{{o.paper}}">
+<header style="display:flex;align-items:center;gap:12px;padding:28px 48px;color:{{o.ink}}">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="{{o.ink}}"/><path d="M6 23 12.6 7h2.8L22 23" fill="none" stroke="{{o.accent}}" stroke-width="1.6"/><path d="M14 23v-3.2M14 17.4v-2.2M14 13v-1.6" stroke="{{o.paper}}" stroke-width="1.2"/></svg>
+<span class="serif" style="font-size:21px;font-weight:600;letter-spacing:.01em">Emober Angels</span>
+<nav style="margin-left:auto;display:flex;gap:28px;font-size:15px;align-items:center"><span>About</span><span>Thesis</span><span>How we invest</span><span>Team</span><span style="background:{{o.ink}};color:{{o.paper}};padding:11px 18px;border-radius:3px;font-weight:600">Send your pitch</span></nav>
+</header>
+<div aria-hidden="true" style="position:absolute;inset:0;clip-path:polygon(40% 100%,112% 100%,79.6% 334px,72.4% 334px);background-color:{{o.road}};background-image:repeating-conic-gradient(from 0deg at 76% 300px,{{o.line}} 0deg .35deg,transparent .35deg 2.2deg)"></div>
+<div aria-hidden="true" style="position:absolute;left:48.4%;right:0;top:560px;height:3px;background:{{o.accent}}"></div>
+<div aria-hidden="true" style="position:absolute;left:59.6%;width:32.8%;top:454px;height:2px;background:{{o.accent}}"></div>
+<div aria-hidden="true" style="position:absolute;left:67%;width:18%;top:385px;height:1px;background:{{o.accent}}"></div>
+<div style="position:absolute;left:76%;top:560px;transform:translate(-50%,-100%);margin-top:-10px;text-align:center;background:{{o.paper}};padding:6px 12px;color:{{o.ink}}"><div class="cap" style="font-size:11px;color:{{o.muted}}">01 · Day 0</div><div class="serif" style="font-size:20px;font-weight:600">Pitch</div></div>
+<div style="position:absolute;left:76%;top:454px;transform:translate(-50%,-100%);margin-top:-8px;text-align:center;background:{{o.paper}};padding:4px 9px;color:{{o.ink}}"><div class="cap" style="font-size:9px;color:{{o.muted}}">02 · 2 weeks</div><div class="serif" style="font-size:15px;font-weight:600">First call</div></div>
+<div style="position:absolute;left:76%;top:385px;transform:translate(-50%,-100%);margin-top:-6px;text-align:center;background:{{o.paper}};padding:2px 7px;color:{{o.ink}}"><div class="serif" style="font-size:12px;font-weight:600">Diligence</div></div>
+<div style="position:absolute;left:76%;top:120px;transform:translateX(-50%);width:300px;background:{{o.ink}};color:{{o.paper}};padding:22px 26px;box-sizing:border-box;border-radius:3px">
+<div class="cap" style="color:{{o.accent}}">04 · The check</div>
+<div class="serif" style="margin-top:6px;font-size:40px;font-weight:500;white-space:nowrap">$25K–$100K</div>
+<div style="margin-top:6px;font-size:14px;opacity:.8">Pre-seed and seed · our own capital</div>
+</div>
+<div style="position:absolute;left:48px;top:120px;width:600px;color:{{o.ink}}">
+<div class="cap" style="color:{{o.accent}}">Angel investing · own capital</div>
+<div class="serif" style="margin-top:16px;font-size:54px;line-height:1.06;font-weight:500;letter-spacing:-.01em">Early checks for founders building what Latin America runs on.</div>
+<p style="margin:20px 0 0;font-size:18px;line-height:1.5;color:{{o.muted}};max-width:520px">Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI.</p>
+<div style="display:flex;gap:10px;margin-top:28px;max-width:600px">
+<span style="flex:1;height:50px;border:1px solid {{o.hair}};background:#fff;border-radius:3px;display:flex;align-items:center;padding:0 14px;font-size:15px;color:#8A8F99">Work email</span>
+<span style="flex:1;height:50px;border:1px solid {{o.hair}};background:#fff;border-radius:3px;display:flex;align-items:center;padding:0 14px;font-size:15px;color:#8A8F99">Deck link</span>
+<span style="height:50px;background:{{o.ink}};color:{{o.paper}};border-radius:3px;display:flex;align-items:center;padding:0 22px;font-size:15px;font-weight:600;white-space:nowrap">Send pitch</span>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { opts: [
+      { id: '1', name: 'Navy & copper', note: 'Private-bank navy with a warm copper accent. Serious, with a Latin American warmth.',
+        paper: '#F6F5F1', ink: '#13213A', muted: '#55607A', accent: '#B0613A', hair: '#D9D6CE', road: '#ECEAE3', line: 'rgba(19,33,58,.32)' },
+      { id: '2', name: 'Forest & brass', note: 'Deep green with a muted brass accent. Reads like a family office.',
+        paper: '#F4F3EE', ink: '#16302A', muted: '#526660', accent: '#A98A4E', hair: '#D6D4CB', road: '#E9E8E1', line: 'rgba(22,48,42,.30)' },
+      { id: '3', name: 'Graphite & cobalt', note: 'Cool graphite with a restrained cobalt. Closest to tech VC and to Mercury itself.',
+        paper: '#F5F6F8', ink: '#1A1D24', muted: '#5A6070', accent: '#2F55C8', hair: '#D7DAE0', road: '#EBEDF1', line: 'rgba(26,29,36,.28)' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
