@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A · Route map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#F3F4F1;color:#111418;font-family:Archivo,sans-serif}
+.sign{height:84px;background:#111418;color:#fff;display:flex;align-items:center;padding:0 64px;gap:40px}
+.logo{display:flex;align-items:center;gap:14px;font-weight:800;font-stretch:115%;font-size:22px;letter-spacing:.03em}
+nav{display:flex;gap:30px;margin-left:auto;font-size:16px;align-items:center}
+nav a{color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center}
+nav i{width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.btn{background:#F26B1D;color:#111418;font-weight:700;font-size:16px;padding:13px 20px;border-radius:4px;border:0;font-family:inherit}
+main{padding:64px 64px 0}
+.lines{display:flex;gap:22px;font-size:16px;font-weight:600}
+.lines span{display:flex;gap:9px;align-items:center}
+.b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+h1{font-size:96px;line-height:.94;font-weight:800;font-stretch:120%;letter-spacing:-.01em;margin-top:30px;max-width:1180px}
+.route{position:relative;margin-top:78px;height:300px}
+.line{position:absolute;left:23px;right:23px;top:19px;height:12px;background:#F26B1D;border-radius:6px}
+.stop{position:absolute;top:0;width:50px;height:50px;border-radius:50%;background:#fff;border:9px solid #111418}
+.lab{position:absolute;top:74px;font-size:16px;width:300px}
+.lab b{display:block;font-size:30px;font-stretch:112%;font-weight:800;margin:4px 0}
+.form{margin-top:16px;display:flex;flex-direction:column;gap:8px;width:330px}
+.form input{height:44px;border:2px solid #111418;border-radius:4px;padding:0 12px;font:inherit;background:#fff}
+</style></head>
+<body>
+<header class="sign">
+  <div class="logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="3" width="6" height="28" rx="3" fill="#fff"/><rect x="2" y="3" width="26" height="6" rx="3" fill="#00875A"/><rect x="2" y="14" width="18" height="6" rx="3" fill="#F26B1D"/><rect x="2" y="25" width="26" height="6" rx="3" fill="#1F4FD8"/><circle cx="25" cy="17" r="5" fill="#111418" stroke="#fff" stroke-width="2.5"/></svg>
+    EMOBER ANGELS
+  </div>
+  <nav><a href="#"><i></i>About</a><a href="#"><i></i>Thesis</a><a href="#"><i></i>How we invest</a><a href="#"><i></i>Team</a><button class="btn">Send your pitch</button></nav>
+</header>
+<main>
+  <div class="lines">
+    <span><em class="b" style="background:#00875A">1</em>Mobility &amp; energy</span>
+    <span><em class="b" style="background:#F26B1D">2</em>Fintech infrastructure</span>
+    <span><em class="b" style="background:#1F4FD8">3</em>Applied AI</span>
+  </div>
+  <h1>Early checks for founders building what Latin America runs on.</h1>
+  <div class="route">
+    <div class="line"></div>
+    <div class="stop" style="left:0"></div><div class="stop" style="left:33%"></div><div class="stop" style="left:66%"></div><div class="stop" style="right:0;background:#F26B1D"></div>
+    <div class="lab" style="left:0">01<b>Pitch</b>Deck + three lines
+      <div class="form"><input placeholder="Work email"><input placeholder="Deck link"><button class="btn">Send pitch</button></div></div>
+    <div class="lab" style="left:33%">02<b>First call</b>Within 2 weeks</div>
+    <div class="lab" style="left:66%">03<b>Diligence</b>2–4 weeks</div>
+    <div class="lab" style="right:0;text-align:right">04<b>$25K–$100K</b>Our own capital</div>
+  </div>
+</main>
+</body></html>
