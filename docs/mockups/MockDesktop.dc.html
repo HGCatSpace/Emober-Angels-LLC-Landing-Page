@@ -42,6 +42,7 @@ a{color:#13213A}a:hover{color:#9A512E}
 .tcard{flex:none;position:relative;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .tcard .clip{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--c);box-shadow:0 12px 30px -14px rgba(0,0,0,.55);transition:box-shadow .55s cubic-bezier(.22,1,.36,1)}
 .tcard img{position:absolute;max-width:none;display:block}
+.tcard .clip img{-webkit-mask-image:linear-gradient(to top,transparent,#000 70px);mask-image:linear-gradient(to top,transparent,#000 70px)}
 /* color only at the bottom: 100% under the text, gone by ~70% of the height */
 .tcard .tint{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,16,.45) 0%,rgba(5,8,16,0) 52%),linear-gradient(to top,var(--c) 0%,color-mix(in srgb,var(--c) 88%,transparent) 30%,transparent 72%);transition:opacity .55s}
 /* blur only behind the text, fading out upward */
@@ -210,7 +211,7 @@ class Component extends DCLogic {
     return [
         { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', tint: '#22473B', cut: '/_blob/dbae46d978ddb9a26716a1a690b06657', p: 84, w: 1053, h: 790, t: -237, l: -209, pt: -153, clone: 'false', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
         { img: '/_blob/23a69270da294436dc849842a4020d41', alt: 'A shopkeeper behind the counter of a small grocery store holds up a phone showing a QR payment', name: 'Fintech infrastructure', tint: '#6B3620', cut: '/_blob/cd8117055a7dffb98d3f7a1d6fd35814', p: 84, w: 1113, h: 831, t: -279, l: -480, pt: -195, clone: 'false', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
-        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', tint: '#1E2F66', cut: '/_blob/b1554e8ea858a9261f7b7014fe3c99f7', p: 84, w: 988, h: 741, t: -188, l: -92, pt: -104, clone: 'false', text: 'Software that takes real work off operations teams.' }
+        { img: '/_blob/569680234bbf8d452bf957def7107c61', alt: 'A gloved hand holds up a tablet with a route and operations dashboard in a parcel warehouse', name: 'Applied AI', tint: '#1E2F66', cut: '/_blob/e349b7f33de96840aa2755a57c6a2983', p: 50, w: 788, h: 588, t: -161, l: -234, pt: -111, clone: 'false', text: 'Software that takes real work off operations teams.' }
       ];
   }
   renderVals() {
