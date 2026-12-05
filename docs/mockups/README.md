@@ -68,4 +68,8 @@ Los tres globos son **el mismo objeto**: igual tipografía (desktop: etiqueta 13
 - **Por qué se ve bien escalado**: el escalado parte de la punta del pin. Gracias a `transform-origin: 0 0`, después del `translate(-50%,-100%)` la punta sigue clavada en el mismo punto del camino.
 - **Por qué `scale` y no `transform`**: la propiedad individual `scale` se combina con la animación `rise` sin pisarla.
 - **Tamaño efectivo de Diligence**: 18 px el nombre y 9 px la etiqueta en desktop; en móvil, 15 px y 8 px.
-- **Posiciones en móvil**: se separaron (432, 344 y 262 px) para que no se toquen.
+- **Posición = tiempo**: cada globo va en el camino según su semana. Pitch en el día 0, First call en la semana 2, Diligence en la semana 4 (cuando termina) y The check en la semana 6, que es el horizonte. Las semanas miden lo mismo, pero en perspectiva los tramos lejanos se ven más cortos:
+  `s(D) = 6/(D+6)` y `y = y_far + (y0 − y_far)·(s(D) − s(6))/(1 − s(6))`.
+  - Desktop: y0 690, y_far 340, de donde salen 690 / 515 / 410 px.
+  - Móvil: y0 440, y_far 180, de donde salen 440 / 310 / 232 px.
+  - En el sitio real conviene calcularlo en CSS con `calc()` a partir de `--week`, para que se ajuste si cambia el alto del hero.

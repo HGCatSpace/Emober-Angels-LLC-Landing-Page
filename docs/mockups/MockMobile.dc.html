@@ -21,6 +21,8 @@ a{color:#13213A}a:hover{color:#9A512E}
 .tag{position:absolute;left:50%;transform:translate(-50%,-100%);background:#F6F5F1;border:1px solid rgba(255,255,255,.85);border-radius:3px;text-align:center;white-space:nowrap;color:#13213A;box-shadow:0 1px 2px rgba(10,14,24,.35),0 12px 22px -8px rgba(10,14,24,.6);animation:rise .9s cubic-bezier(.22,1,.36,1) both}
 .tag::before{content:"";position:absolute;left:50%;top:100%;width:var(--s);height:var(--s);background:#F6F5F1;border-right:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.85);transform:translate(-50%,-50%) rotate(45deg);box-shadow:3px 3px 5px -1px rgba(10,14,24,.35)}
 .tag::after{content:"";position:absolute;left:50%;top:calc(100% + var(--s) * 1.1);width:85%;height:calc(var(--s) * 1.5);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,transparent);filter:blur(1.5px)}
+/* tags sit on the road by week: Day 0, week 2, week 4 (end of diligence); week 6, the check, is the horizon.
+   Equal weeks look shorter with distance: s(D)=6/(D+6), y = y_far + (y0 - y_far)*(s(D)-s(6))/(1-s(6)) */
 /* one tag, three distances: scale shrinks it toward the horizon around the pin tip (local 0 0, after the -50%/-100% shift) */
 .tag{min-width:98px;--s:15px;transform-origin:0 0}
 .t1{animation-delay:.3s}.t2{scale:0.84;animation-delay:1.1s}.t3{scale:0.7;animation-delay:1.9s}
@@ -115,9 +117,9 @@ details summary{cursor:pointer;list-style:none}
 <div class="serif" style="margin-top:4px;font-size:30px">$25K–$100K</div>
 <div style="margin-top:2px;font-size:13px;color:#C6CBD6">Pre-seed and seed · our own capital</div>
 </div>
-<div class="tag t1" style="top:432px;padding:9px 15px"><div class="kick" style="font-size:12px">01 · Day 0</div><div class="serif" style="font-size:22px;font-weight:600">Pitch</div></div>
-<div class="tag t2" style="top:344px;padding:9px 15px"><div class="kick" style="font-size:12px">02 · 2 weeks</div><div class="serif" style="font-size:22px;font-weight:600">First call</div></div>
-<div class="tag t3" style="top:262px;padding:9px 15px"><div class="kick" style="font-size:12px">03 · 2–4 weeks</div><div class="serif" style="font-size:22px;font-weight:600">Diligence</div></div>
+<div class="tag t1" style="top:440px;padding:9px 15px"><div class="kick" style="font-size:12px">01 · Day 0</div><div class="serif" style="font-size:22px;font-weight:600">Pitch</div></div>
+<div class="tag t2" style="top:310px;padding:9px 15px"><div class="kick" style="font-size:12px">02 · 2 weeks</div><div class="serif" style="font-size:22px;font-weight:600">First call</div></div>
+<div class="tag t3" style="top:232px;padding:9px 15px"><div class="kick" style="font-size:12px">03 · 2–4 weeks</div><div class="serif" style="font-size:22px;font-weight:600">Diligence</div></div>
 </div>
 </section>
 
