@@ -34,7 +34,33 @@
 </header>
 
 <main id="main">
-  <section id="top"></section>
+  <section id="top" class="hero">
+    <div class="hero-copy">
+      <p class="kick">Angel investing · own capital</p>
+      <h1 class="serif">Early checks for founders building what Latin America runs on.</h1>
+      <p class="lede">Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI.<span class="wide"> Our own capital, $25K–$100K per company.</span></p>
+      <form class="quick" name="pitch-quick" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="website">
+        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <label class="field">Work email<input type="email" name="email" placeholder="you@company.com" autocomplete="email" required></label>
+        <label class="field">Deck link<input type="url" name="deck" placeholder="https://" autocomplete="url" required></label>
+        <button class="btn" type="submit">Send pitch</button>
+      </form>
+      <p class="note">We reply to every pitch within two weeks.</p>
+    </div>
+    <figure class="road">
+      <picture>
+        <source type="image/avif" srcset="img/hero-road-960.avif 960w, img/hero-road-1536.avif 1536w" sizes="(min-width: 1024px) 1140px, (min-width: 600px) 840px, 690px">
+        <source type="image/webp" srcset="img/hero-road-960.webp 960w, img/hero-road-1536.webp 1536w" sizes="(min-width: 1024px) 1140px, (min-width: 600px) 840px, 690px">
+        <img src="img/hero-road-1536.webp" width="1536" height="1024" alt="An empty road crosses the Andean high plateau toward snow-capped mountains at early morning" fetchpriority="high">
+      </picture>
+      <ol aria-label="From pitch to check">
+        <li class="pin" style="--week:0"><span class="kick">01 · Day 0</span><span class="serif name">Pitch</span></li>
+        <li class="pin" style="--week:2"><span class="kick">02 · 2 weeks</span><span class="serif name">First call</span></li>
+        <li class="pin" style="--week:4"><span class="kick">03 · 2–4 weeks</span><span class="serif name">Diligence</span></li>
+        <li class="goal"><span class="kick">04 · The check</span><span class="serif amount">$25K–$100K</span><span class="sub">Pre-seed and seed · our own capital</span></li>
+      </ol>
+    </figure>
+  </section>
   <section id="about"></section>
   <section id="thesis"></section>
   <section id="process"></section>
