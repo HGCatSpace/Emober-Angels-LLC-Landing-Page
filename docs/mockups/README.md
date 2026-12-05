@@ -14,15 +14,18 @@ Pedido del usuario (2026-12-05). Ya está prototipado en CSS en `MockDesktop` y 
 - **Solo `transform` y `opacity`.** Con `prefers-reduced-motion: reduce` todo queda estático y visible.
 - **En el sitio real:** la secuencia arranca cuando el hero entra en pantalla (IntersectionObserver) y corre una sola vez por visita. El anillo del check se pausa fuera de pantalla.
 
-## About: foto enmarcada y "ride" de misión/visión (contexto para la Fase 3)
+## About: bloque MOBI (contexto para la Fase 3)
 
-- **Marco:** la foto va como lámina enmarcada: paspartú crema `#F6F5F1` de 12 px (8 px en móvil), filete cobre interior y sombra suave, sobre una celda piedra `#DCD8CE`.
-- **Tipografía:** solo misión y visión usan **Saira Condensed** (600 para la frase, 700 en mayúsculas espaciadas para la etiqueta), con un tono motorsport/urbano. El resto del sitio sigue en Source Serif 4 y Schibsted Grotesk.
+Este bloque usa a propósito el mundo visual de MOBI (manual de marca, págs. 23–25) y no el navy/cobre del resto del sitio.
+
+- **Paleta MOBI:** violeta `#7200A6` (panel Mission), amarillo `#FFB400` (panel Vision), turquesa `#00E1BB` (cinta de Mission y esquinas del marco), rojo `#E4002B` (subrayado a pincel en "first check"), negro `#0E0E10` (celda de la foto) y blanco.
+- **Marco:** paspartú blanco con esquinas biseladas (sup. izq. e inf. der.) y una línea turquesa en esas esquinas, como los marcos del manual. Sombra `drop-shadow`; la celda negra recorta con `overflow:hidden`.
+- **Tipografía:** etiquetas en cinta de papel rasgado (`clip-path`) con fuente de marcador. Frases en grotesca de lectura.
+  - En el mockup se usan sustitutos de Google Fonts: **Permanent Marker** en lugar de Darkness Rising / Hand of Sean, y **Archivo** en lugar de Acumin Variable.
+  - Para producción hay que confirmar las licencias web: Acumin está en Adobe Fonts; Hand of Sean, Darkness Rising y Halden Painted tienen licencias propias.
 - **Ride (scroll-driven):** el bloque de texto de cada panel se mueve en la dirección de la moto, de izquierda a derecha, atado al scroll (`animation-timeline: view()`, rango `cover 0%–100%`).
   - 0 → 38 %: entra desde `translateX(-70%) scale(.86)`, con arranque brusco y frenado (`cubic-bezier(.12,.9,.25,1)`).
-  - 38 → 62 %: quieto, en tamaño normal.
+  - 38 → 62 %: quieto.
   - 62 → 100 %: acelera y sale hacia `translateX(70%) scale(.86)` (`cubic-bezier(.75,0,.88,.1)`).
-  - Cada panel tiene `overflow:hidden`, así que los bordes del mosaico no se mueven.
-  - Visión va un poco detrás de Misión porque está más abajo.
-- **Fallback:** sin soporte de `animation-timeline` (hoy Firefox) o con `prefers-reduced-motion`, el texto queda quieto y visible.
-- **Paleta MOBI:** pendiente. El usuario la va a pasar para usarla en este bloque.
+  - Cada panel tiene `overflow:hidden`.
+  - Sin soporte (Firefox) o con `prefers-reduced-motion`: estático y visible.
