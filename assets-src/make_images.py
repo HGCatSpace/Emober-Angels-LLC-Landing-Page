@@ -11,6 +11,7 @@ OUT = Path(__file__).parent.parent / "site" / "img"
 # source file -> widths to emit; never upscale past the source
 JOBS = {
     "hero-road.png": (960, 1536),
+    "about-lima-rider.png": (800, 1672),
 }
 
 
