@@ -39,12 +39,25 @@ a{color:#13213A}a:hover{color:#9A512E}
 .ride{animation:ride linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 @keyframes ride{0%{transform:translateX(-70%) scale(.86);opacity:0;animation-timing-function:cubic-bezier(.12,.9,.25,1)}38%,62%{transform:none;opacity:1}62%{animation-timing-function:cubic-bezier(.75,0,.88,.1)}100%{transform:translateX(70%) scale(.86);opacity:0}}
 }}
-.tcard{flex:none;position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
-.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(1.04);transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.tcard .tint{position:absolute;inset:0;mix-blend-mode:color}
-.tcard .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,32,0) 34%,rgba(11,17,32,.9) 100%)}
-.tcard:hover img{transform:scale(1.04)}
-.pill{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:999px;background:#fff;color:#13213A;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s}
+.tcard{flex:none;position:relative;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.tcard .clip{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--c);box-shadow:0 12px 30px -14px rgba(0,0,0,.55);transition:box-shadow .55s cubic-bezier(.22,1,.36,1)}
+.tcard img{position:absolute;max-width:none;display:block}
+/* color only at the bottom: 100% under the text, gone by ~70% of the height */
+.tcard .tint{position:absolute;inset:0;background:linear-gradient(to top,var(--c) 0%,color-mix(in srgb,var(--c) 78%,transparent) 26%,transparent 70%);transition:opacity .55s}
+/* blur only behind the text, fading out upward */
+.tcard .blur{position:absolute;inset:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);mask-image:linear-gradient(to top,#000 0%,#000 28%,transparent 58%);transition:backdrop-filter .55s,-webkit-backdrop-filter .55s}
+/* cut-out subject breaking the top edge; overlaps 16px into the card where it matches the photo exactly */
+.tcard .pop{position:absolute;left:0;right:0;top:calc(-1 * var(--p));height:calc(var(--p) + 16px);overflow:hidden;pointer-events:none;clip-path:polygon(0 0,100% 0,100% var(--p),calc(100% - 5px) calc(var(--p) + 1px),calc(100% - 11px) calc(var(--p) + 5px),calc(100% - 15px) calc(var(--p) + 11px),calc(100% - 16px) calc(var(--p) + 16px),calc(100% - 16px) 100%,16px 100%,16px calc(var(--p) + 16px),15px calc(var(--p) + 11px),11px calc(var(--p) + 5px),5px calc(var(--p) + 1px),0 var(--p))}
+.tcard .body{position:absolute;color:#fff}
+.tcard .pill{opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+.tcard:hover,.tcard:focus-within{transform:translateY(-14px)}
+.tcard:hover .clip,.tcard:focus-within .clip{box-shadow:0 34px 56px -22px rgba(0,0,0,.65)}
+.tcard:hover .blur,.tcard:focus-within .blur{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tcard:hover .tint,.tcard:focus-within .tint{opacity:.82}
+.tcard:hover .pill,.tcard:focus-within .pill{opacity:1;transform:none}
+@media (hover:none){.tcard .pill{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tcard,.tcard .pill{transition:none}}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:999px;background:#fff;color:#13213A;font-size:15px;font-weight:600;text-decoration:none}
 .pill:hover{background:#F6F5F1;color:#13213A}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(246,245,241,.82);color:#13213A;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);cursor:pointer}
 details summary{cursor:pointer;list-style:none}
@@ -115,11 +128,11 @@ details summary{cursor:pointer;list-style:none}
 <h2 class="serif" style="margin:14px 0 0;font-size:32px;line-height:1.12">Three lines we know from the <em style="font-style:italic;color:#D9A27E">inside.</em></h2>
 <p style="margin:16px 0 0;font-size:16px;line-height:1.5;color:#C6CBD6">Pre-seed and seed · $25K–$100K, co-investing · U.S. companies operating in Latin America</p>
 </header>
-<div style="position:relative;margin-top:40px">
-<div style="display:flex;gap:12px;overflow:hidden;padding-left:20px">
-<sc-for list="{{thesis}}" as="t" hint-placeholder-count="3"><article class="tcard" aria-hidden="{{t.clone}}" style="width:300px;height:420px;background:{{t.tint}}"><img src="{{t.img}}" alt="{{t.alt}}" loading="lazy"><div class="tint" style="background:{{t.tint}}"></div><div class="fade"></div><div style="position:absolute;left:22px;right:22px;bottom:22px;color:#fff"><h3 class="serif" style="margin:0;font-size:26px;line-height:1.08;font-weight:600">{{t.name}}</h3><p style="margin:12px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.86);max-width:320px">{{t.text}}</p><div style="display:flex;justify-content:flex-end;margin-top:24px"><a class="pill" href="#pitch">Pitch us</a></div></div></article></sc-for>
+<div style="position:relative;margin-top:0">
+<div style="display:flex;gap:12px;overflow:hidden;padding:80px 0 20px 20px">
+<sc-for list="{{thesis}}" as="t" hint-placeholder-count="3"><article class="tcard" aria-hidden="{{t.clone}}" style="width:300px;height:420px;--c:{{t.tint}};--p:{{t.p}}px"><div class="clip"><img src="{{t.img}}" alt="{{t.alt}}" loading="lazy" style="left:{{t.l}}px;top:{{t.t}}px;width:{{t.w}}px;height:{{t.h}}px"><div class="tint"></div><div class="blur"></div><div class="body" style="left:22px;right:22px;bottom:22px"><h3 class="serif" style="margin:0;font-size:26px;line-height:1.08;font-weight:600">{{t.name}}</h3><p style="margin:12px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9);max-width:330px">{{t.text}}</p><div style="display:flex;justify-content:flex-end;margin-top:20px"><a class="pill" href="#pitch">Pitch us</a></div></div></div><div class="pop" aria-hidden="true"><img src="{{t.cut}}" alt="" style="left:{{t.l}}px;top:{{t.pt}}px;width:{{t.w}}px;height:{{t.h}}px"></div></article></sc-for>
 </div>
-<button type="button" class="arrow" aria-label="Next line" style="right:10px;width:42px;height:42px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="arrow" aria-label="Next line" style="margin-top:30px;right:10px;width:42px;height:42px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <div aria-hidden="true" style="display:flex;justify-content:center;gap:8px;margin-top:24px"><span style="width:22px;height:6px;border-radius:3px;background:#D9A27E"></span><span style="width:6px;height:6px;border-radius:3px;background:#4A5672"></span><span style="width:6px;height:6px;border-radius:3px;background:#4A5672"></span></div>
 </section>
@@ -192,9 +205,9 @@ details summary{cursor:pointer;list-style:none}
 class Component extends DCLogic {
   thesisData() {
     return [
-        { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', tint: '#3E7A66', clone: 'false', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
-        { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', tint: '#B0613A', clone: 'false', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
-        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', tint: '#3552A8', clone: 'false', text: 'Software that takes real work off operations teams.' }
+        { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', tint: '#2F6151', cut: '/_blob/4b74af9f24d72c26c2c3c99590ce231d', p: 60, w: 810, h: 608, t: -178, l: -172, pt: -118, clone: 'false', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
+        { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', tint: '#8E4A2A', cut: '/_blob/2605690193156a2be0a5f149a2e5c065', p: 46, w: 773, h: 580, t: -239, l: -263, pt: -193, clone: 'false', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
+        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', tint: '#2A438C', cut: '/_blob/b1554e8ea858a9261f7b7014fe3c99f7', p: 60, w: 760, h: 570, t: -140, l: -82, pt: -80, clone: 'false', text: 'Software that takes real work off operations teams.' }
       ];
   }
   renderVals() {

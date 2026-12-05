@@ -37,10 +37,11 @@ Este bloque usa a propósito el mundo visual de MOBI (manual de marca, págs. 23
 Basado en la referencia de BTO Digital que pasó el usuario.
 
 - **Encabezado centrado:** título serif con "inside." en cursiva cobre claro y una línea de datos debajo (etapa · ticket · geografía). Reemplaza la fila de `dl` anterior.
-- **Tarjetas:** 420×540 en desktop y 300×420 en móvil, con radio de 16 px. La foto ocupa toda la tarjeta en duotono: `grayscale` más una capa de color con `mix-blend-mode: color`.
-  - Mobility va en verde `#3E7A66`, Fintech en cobre `#B0613A` y Applied AI en cobalto `#3552A8`.
-  - Un degradado oscuro abajo sostiene el título blanco, la descripción y el botón píldora "Pitch us" (va a `#pitch`).
-- **Carrusel en bucle:** en desktop se ven 3 tarjetas completas y asoman las de los extremos (clones `aria-hidden`), con flechas circulares a los lados. En móvil se ve una tarjeta, asoma la siguiente, y hay una flecha y puntos.
-  - En el sitio real: `scroll-snap` horizontal, flechas que mueven una tarjeta, teclado y swipe.
-  - Hover: la foto hace un zoom suave (1.04).
-- **Pendiente: el sujeto "sale" de la tarjeta por arriba**, como en la referencia. Hace falta un PNG recortado (sin fondo) de cada foto.
+- **Tarjetas:** 420×540 en desktop y 300×420 en móvil, con radio de 16 px. La foto va a color natural.
+  - **Color solo abajo:** degradado del color de la línea, 100 % al pie, 78 % al 26 % de la altura y 0 % al 70 %. Los colores son verde `#2F6151`, cobre `#8E4A2A` y cobalto `#2A438C`, con contraste AA para el texto blanco sobre ellos.
+  - **Desenfoque solo detrás del texto:** `backdrop-filter: blur(10px)` con una máscara que lo desvanece hacia arriba (opaco hasta el 28 %, nada desde el 58 %).
+  - **Sujeto que sale de la tarjeta:** un PNG/WebP recortado con `rembg` (modelo `isnet-general-use`) se coloca exactamente sobre la foto. Solo se ve la franja de 64–84 px sobre el borde superior, más 16 px de solape. La capa sigue la curva de las esquinas redondeadas con `clip-path`. Cada tarjeta trae su encuadre (`w/h/t/l/p`) calculado desde la silueta del recorte.
+- **Hover y foco (`:focus-within`):** la tarjeta sube 14 px con una sombra más profunda, el desenfoque baja a 3 px, el color baja al 82 % y **recién ahí aparece "Pitch us"**. En pantallas táctiles (`hover: none`) el botón se ve siempre. Con `prefers-reduced-motion` no hay transiciones.
+- **Carrusel en bucle:** en desktop se ven 3 tarjetas completas y asoman las de los extremos (clones `aria-hidden`), con flechas circulares. En móvil se ve una tarjeta, asoma la siguiente, y hay una flecha y puntos.
+  - En el sitio real: `scroll-snap` horizontal, flechas, teclado y swipe.
+
