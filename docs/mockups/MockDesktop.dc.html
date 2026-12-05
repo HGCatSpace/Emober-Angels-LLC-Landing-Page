@@ -9,121 +9,121 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:#0B0B0C;-webkit-font-smoothing:antialiased}
-a{color:#0B0B0C}a:hover{color:#E5007E}
-.road{background-image:repeating-conic-gradient(from 0deg at 82% 250px,transparent 0deg .55deg,#fff .55deg 1.5deg),linear-gradient(90deg,#E5007E 40%,#FF6A13 60%,#00A651 80%,#0057B8)}
-.lam{background-image:repeating-linear-gradient(90deg,transparent 0 2px,#fff 2px 9px),linear-gradient(90deg,#E5007E,#FF6A13 34%,#00A651 66%,#0057B8)}
-.grad{background:linear-gradient(90deg,#E5007E,#FF6A13 34%,#00A651 66%,#0057B8)}
-.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
-.field input,.field select,.field textarea{font:inherit;font-weight:400;font-size:16px;border:2px solid #0B0B0C;border-radius:0;padding:0 14px;height:52px;background:#fff;box-sizing:border-box}
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:#13213A;-webkit-font-smoothing:antialiased}
+a{color:#13213A}a:hover{color:#9A512E}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.kick{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9A512E}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#55607A}
+.field input,.field select,.field textarea{font:inherit;font-weight:400;font-size:16px;color:#13213A;border:1px solid #CFCBC1;border-radius:3px;padding:0 14px;height:50px;background:#fff;box-sizing:border-box}
+.btn{height:50px;padding:0 22px;background:#13213A;color:#F6F5F1;border:0;border-radius:3px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#F6F5F1;border-radius:2px;text-align:center;white-space:nowrap;color:#13213A}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:#B0613A}
 details summary{cursor:pointer;list-style:none}
 </style>
 </helmet>
-<div style="background:#fff">
+<div style="background:#F6F5F1">
 
-<header style="height:84px;display:flex;align-items:center;gap:40px;padding:0 64px;background:#fff;position:relative;z-index:2">
-<a href="#top" style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.01em;text-decoration:none"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#E5007E"/><stop offset=".35" stop-color="#FF6A13"/><stop offset=".65" stop-color="#00A651"/><stop offset="1" stop-color="#0057B8"/></linearGradient></defs><rect width="32" height="32" fill="#0B0B0C"/><path d="M5 27 14.5 7h3L27 27Z" fill="url(#lg)"/><path d="M15.2 24h1.6l-.3-4h-1Zm.4-7h.8l-.1-2.4h-.6Z" fill="#0B0B0C"/></svg>Emober Angels</a>
-<nav aria-label="Main" style="margin-left:auto;display:flex;gap:32px;align-items:center;font-size:16px;font-weight:500"><a href="#about" style="text-decoration:none">About</a><a href="#thesis" style="text-decoration:none">Thesis</a><a href="#process" style="text-decoration:none">How we invest</a><a href="#team" style="text-decoration:none">Team</a><a href="#faq" style="text-decoration:none">FAQ</a><a href="#pitch" style="background:#0B0B0C;color:#fff;padding:15px 22px;font-weight:700;text-decoration:none">Send your pitch</a></nav>
+<header style="height:88px;display:flex;align-items:center;gap:40px;padding:0 64px;border-bottom:1px solid #E2DFD7">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#13213A"/><path d="M6 23 12.6 7h2.8L22 23" fill="none" stroke="#B0613A" stroke-width="1.6"/><path d="M14 23v-3.2M14 17.4v-2.2M14 13v-1.6" stroke="#F6F5F1" stroke-width="1.2"/></svg><span class="serif" style="font-size:22px;font-weight:600;letter-spacing:.005em">Emober Angels</span></a>
+<nav aria-label="Main" style="margin-left:auto;display:flex;gap:32px;align-items:center;font-size:15px"><a href="#about" style="text-decoration:none">About</a><a href="#thesis" style="text-decoration:none">Thesis</a><a href="#process" style="text-decoration:none">How we invest</a><a href="#team" style="text-decoration:none">Team</a><a href="#faq" style="text-decoration:none">FAQ</a><a href="#pitch" class="btn" style="display:inline-flex;align-items:center;height:44px;text-decoration:none;color:#F6F5F1">Send your pitch</a></nav>
 </header>
 
-<section id="top" style="position:relative;height:820px;overflow:hidden;background:#fff">
-<div class="road" aria-hidden="true" style="position:absolute;inset:0;clip-path:polygon(36% 100%,103% 100%,84.5% 321px,76% 321px)"></div>
-<div aria-hidden="true" style="position:absolute;left:45.1%;width:53.7%;top:701px;height:10px;background:#fff"></div>
-<div aria-hidden="true" style="position:absolute;left:58.9%;width:33.5%;top:532px;height:6px;background:#fff"></div>
-<div aria-hidden="true" style="position:absolute;left:68.6%;width:19.3%;top:411px;height:4px;background:#fff"></div>
-<div style="position:absolute;left:71.9%;top:701px;transform:translate(-50%,-100%);margin-top:-14px;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:12px 18px;white-space:nowrap"><p class="kick" style="margin:0;font-size:12px">01 · Day 0</p><p style="margin:4px 0 0;font-size:24px;font-weight:800">Pitch</p></div>
-<div style="position:absolute;left:75.6%;top:532px;transform:translate(-50%,-100%);margin-top:-10px;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:8px 13px;white-space:nowrap"><p class="kick" style="margin:0;font-size:10px">02 · 2 weeks</p><p style="margin:3px 0 0;font-size:17px;font-weight:800">First call</p></div>
-<div style="position:absolute;left:78.2%;top:411px;transform:translate(-50%,-100%);margin-top:-8px;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:5px 9px;white-space:nowrap"><p class="kick" style="margin:0;font-size:9px">03 · 2–4 weeks</p><p style="margin:2px 0 0;font-size:13px;font-weight:800">Diligence</p></div>
-<div style="position:absolute;left:64px;top:48px;width:640px;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:48px 52px 44px;box-sizing:border-box">
-<p class="kick" style="margin:0;color:#E5007E">Angel investing · own capital</p>
-<h1 style="margin:16px 0 0;font-size:64px;line-height:.98;font-weight:800;letter-spacing:-.035em">Early checks for founders building what Latin America runs on.</h1>
-<p style="margin:22px 0 0;font-size:20px;line-height:1.45">Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI.</p>
-<form name="pitch-quick" style="display:flex;gap:12px;margin-top:28px;align-items:flex-end">
+<section id="top" style="display:grid;grid-template-columns:minmax(0,1fr) 680px;height:760px">
+<div style="padding:96px 56px 0 64px">
+<p class="kick" style="margin:0">Angel investing · own capital</p>
+<h1 class="serif" style="margin:20px 0 0;font-size:60px;line-height:1.06">Early checks for founders building what Latin America runs on.</h1>
+<p style="margin:24px 0 0;font-size:19px;line-height:1.5;color:#55607A;max-width:540px">Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI. Our own capital, $25K–$100K per company.</p>
+<form name="pitch-quick" style="display:flex;gap:10px;margin-top:36px;align-items:flex-end">
 <label class="field" style="flex:1">Work email<input type="email" placeholder="you@company.com"></label>
 <label class="field" style="flex:1">Deck link<input type="url" placeholder="https://"></label>
-<button type="button" style="height:52px;padding:0 22px;background:#0B0B0C;color:#fff;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer">Send pitch</button>
+<button type="button" class="btn">Send pitch</button>
 </form>
-<p style="margin:14px 0 0;font-size:14px;color:#4A4A4D">We reply to every pitch within two weeks.</p>
+<p style="margin:14px 0 0;font-size:14px;color:#55607A">We reply to every pitch within two weeks.</p>
 </div>
-<aside style="position:absolute;left:82%;top:40px;transform:translateX(-50%);width:300px;background:#0B0B0C;color:#fff;padding:24px 26px;box-sizing:border-box">
-<p class="kick" style="margin:0;color:#B9B9BC">04 · The check</p>
-<p style="margin:8px 0 0;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.03em">$25K–$100K</p>
-<p style="margin:12px 0 0;font-size:15px;line-height:1.45;color:#E4E4E6">Pre-seed · Seed · our own capital, only.</p>
-</aside>
-</section>
-
-<section id="about" style="padding:128px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:56px">
-<div style="grid-column:1/9"><p class="kick" style="margin:0;color:#E5007E">About</p><h2 style="margin:16px 0 0;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em">An angel vehicle with one source of money: ours.</h2></div>
-<img src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="grid-column:1/8;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;display:block">
-<div style="grid-column:9/13;display:flex;flex-direction:column;gap:28px;font-size:19px;line-height:1.55">
-<p style="margin:0"><b>Mission.</b> Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p>
-<p style="margin:0"><b>Vision.</b> A region where good companies don't stall for lack of a first check.</p>
-<div style="box-shadow:0 0 0 1px #0B0B0C"><div class="grad" aria-hidden="true" style="height:6px"></div><p style="margin:0;padding:20px 22px;font-size:16px;line-height:1.5">Emober Angels LLC invests only its members' own capital. We do not accept outside investors, manage third-party funds, or offer securities to the public.</p></div>
+<!-- Hero photo: a real road to the horizon. Vanishing point at 50% x, horizon at ~34% y. Swap the placeholder for the generated image. -->
+<div style="position:relative;overflow:hidden;background:#DCD8CE">
+<svg aria-hidden="true" viewBox="0 0 680 760" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M340 258 70 760M340 258 610 760" stroke="#B8B2A5" stroke-width="1" fill="none"/><path d="M0 258H680" stroke="#C9C4B8" stroke-width="1"/></svg>
+<p style="position:absolute;left:24px;bottom:20px;margin:0;font-size:12px;color:#7A7468">Placeholder · hero photo pending (prompt in assets-src/img/PROVENANCE.md)</p>
+<div class="tag" style="left:50%;top:640px;padding:8px 14px"><div class="kick" style="font-size:10px">01 · Day 0</div><div class="serif" style="font-size:20px;font-weight:600">Pitch</div></div>
+<div class="tag" style="left:50%;top:430px;padding:6px 11px"><div class="kick" style="font-size:9px">02 · 2 weeks</div><div class="serif" style="font-size:16px;font-weight:600">First call</div></div>
+<div class="tag" style="left:50%;top:330px;padding:4px 9px"><div class="kick" style="font-size:8px">03 · 2–4 weeks</div><div class="serif" style="font-size:13px;font-weight:600">Diligence</div></div>
+<div style="position:absolute;left:50%;top:72px;transform:translateX(-50%);width:300px;background:#13213A;color:#F6F5F1;padding:22px 26px;box-sizing:border-box;border-radius:3px">
+<div class="kick" style="color:#D9A27E">04 · The check</div>
+<div class="serif" style="margin-top:6px;font-size:40px;white-space:nowrap">$25K–$100K</div>
+<div style="margin-top:6px;font-size:14px;color:#C6CBD6">Pre-seed and seed · our own capital</div>
+</div>
 </div>
 </section>
 
-<section id="thesis" style="background:#0B0B0C;color:#fff;padding:128px 64px">
-<p class="kick" style="margin:0;color:#B9B9BC">Thesis</p>
-<h2 style="margin:16px 0 56px;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em;max-width:820px">Three lines we know from the inside.</h2>
+<section id="about" style="padding:128px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:56px;border-top:1px solid #E2DFD7">
+<div style="grid-column:1/9"><p class="kick" style="margin:0">About</p><h2 class="serif" style="margin:16px 0 0;font-size:48px;line-height:1.1">An angel vehicle with one source of money: ours.</h2></div>
+<img src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="grid-column:1/8;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;display:block;border-radius:3px;filter:saturate(.72)">
+<div style="grid-column:9/13;display:flex;flex-direction:column;gap:28px;font-size:18px;line-height:1.6">
+<p style="margin:0"><b style="font-weight:600">Mission.</b> Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p>
+<p style="margin:0"><b style="font-weight:600">Vision.</b> A region where good companies don't stall for lack of a first check.</p>
+<p style="margin:0;padding:20px 0 0;border-top:1px solid #B0613A;font-size:15px;line-height:1.55;color:#55607A">Emober Angels LLC invests only its members' own capital. We do not accept outside investors, manage third-party funds, or offer securities to the public.</p>
+</div>
+</section>
+
+<section id="thesis" style="background:#13213A;color:#F6F5F1;padding:128px 64px">
+<p class="kick" style="margin:0;color:#D9A27E">Thesis</p>
+<h2 class="serif" style="margin:16px 0 56px;font-size:48px;line-height:1.1;max-width:820px">Three lines we know from the inside.</h2>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
-<article style="background:#fff;color:#0B0B0C"><img src="/_blob/75ddc73e7d55be3794d8fea6c8a855e0" alt="A rider swaps a battery at a lit cabinet on a wet sidewalk at night" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div style="height:10px;background:#00A651"></div><div style="padding:28px"><h3 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em">Mobility &amp; energy</h3><p style="margin:12px 0 0;font-size:17px;line-height:1.5">Electric fleets, charging and battery swap, and the logistics that move cities.</p></div></article>
-<article style="background:#fff;color:#0B0B0C"><img src="/_blob/1a48fcb2a25b902f5022aa2b4a656358" alt="A market vendor holds up a phone to take a QR payment over a fruit stall" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div style="height:10px;background:#FF6A13"></div><div style="padding:28px"><h3 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em">Fintech infrastructure</h3><p style="margin:12px 0 0;font-size:17px;line-height:1.5">Payments, credit and compliance rails for businesses banks overlook.</p></div></article>
-<article style="background:#fff;color:#0B0B0C"><img src="/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33" alt="A dispatcher plans delivery routes on a laptop in a small logistics office" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div style="height:10px;background:#0057B8"></div><div style="padding:28px"><h3 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em">Applied AI</h3><p style="margin:12px 0 0;font-size:17px;line-height:1.5">Software that takes real work off operations teams.</p></div></article>
+<sc-for list="{{thesis}}" as="t" hint-placeholder-count="3">
+<article style="background:#F6F5F1;color:#13213A;border-radius:3px;overflow:hidden"><img src="{{t.img}}" alt="{{t.alt}}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.8)"><div style="padding:28px;border-top:2px solid #B0613A"><h3 class="serif" style="margin:0;font-size:26px;font-weight:600">{{t.name}}</h3><p style="margin:12px 0 0;font-size:16px;line-height:1.55;color:#55607A">{{t.text}}</p></div></article>
+</sc-for>
 </div>
 <dl style="margin:56px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
-<div style="border-top:1px solid #3A3A3D;padding-top:16px"><dt class="kick" style="color:#B9B9BC">Stage</dt><dd style="margin:10px 0 0;font-size:28px;font-weight:700">Pre-seed and seed</dd></div>
-<div style="border-top:1px solid #3A3A3D;padding-top:16px"><dt class="kick" style="color:#B9B9BC">Check size</dt><dd style="margin:10px 0 0;font-size:28px;font-weight:700">$25K–$100K, co-investing</dd></div>
-<div style="border-top:1px solid #3A3A3D;padding-top:16px"><dt class="kick" style="color:#B9B9BC">Geography</dt><dd style="margin:10px 0 0;font-size:28px;font-weight:700">U.S. companies operating in LatAm</dd></div>
+<div style="border-top:1px solid #34425E;padding-top:16px"><dt class="kick" style="color:#9AA3B8">Stage</dt><dd class="serif" style="margin:10px 0 0;font-size:26px">Pre-seed and seed</dd></div>
+<div style="border-top:1px solid #34425E;padding-top:16px"><dt class="kick" style="color:#9AA3B8">Check size</dt><dd class="serif" style="margin:10px 0 0;font-size:26px">$25K–$100K, co-investing</dd></div>
+<div style="border-top:1px solid #34425E;padding-top:16px"><dt class="kick" style="color:#9AA3B8">Geography</dt><dd class="serif" style="margin:10px 0 0;font-size:26px">U.S. companies operating in LatAm</dd></div>
 </dl>
 </section>
 
 <section id="process" style="padding:128px 64px">
-<p class="kick" style="margin:0;color:#E5007E">How we invest</p>
-<h2 style="margin:16px 0 64px;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em">From pitch to check in about six weeks.</h2>
-<div class="grad" aria-hidden="true" style="height:6px"></div>
-<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
-<li style="padding-top:28px"><p class="kick" style="margin:0">01 · Day 0</p><h3 style="margin:12px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em">Pitch</h3><p style="margin:10px 0 0;font-size:17px;line-height:1.5">Your deck and three lines on what you build.</p></li>
-<li style="padding-top:28px"><p class="kick" style="margin:0">02 · Within 2 weeks</p><h3 style="margin:12px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em">First call</h3><p style="margin:10px 0 0;font-size:17px;line-height:1.5">Thirty minutes with a partner.</p></li>
-<li style="padding-top:28px"><p class="kick" style="margin:0">03 · 2–4 weeks</p><h3 style="margin:12px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em">Diligence</h3><p style="margin:10px 0 0;font-size:17px;line-height:1.5">Customers, numbers and references.</p></li>
-<li style="padding-top:28px"><p class="kick" style="margin:0">04 · Decision</p><h3 style="margin:12px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em">Check</h3><p style="margin:10px 0 0;font-size:17px;line-height:1.5">A SAFE or priced-round documents, signed.</p></li>
+<p class="kick" style="margin:0">How we invest</p>
+<h2 class="serif" style="margin:16px 0 64px;font-size:48px;line-height:1.1">From pitch to check in about six weeks.</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid #CFCBC1">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="position:relative;padding-top:32px"><span aria-hidden="true" style="position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#B0613A"></span><p class="kick" style="margin:0">{{s.when}}</p><h3 class="serif" style="margin:12px 0 0;font-size:28px;font-weight:600">{{s.name}}</h3><p style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#55607A">{{s.text}}</p></li>
+</sc-for>
 </ol>
-<div style="margin-top:80px;background:#0B0B0C;color:#fff;padding:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">
-<h3 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em">What we look for</h3>
-<p style="margin:0;font-size:18px;line-height:1.5">Founders who know the customer firsthand.</p>
-<p style="margin:0;font-size:18px;line-height:1.5">A product already in someone's hands.</p>
-<p style="margin:0;font-size:18px;line-height:1.5">A market that Latin America makes harder, and better.</p>
+<div style="margin-top:80px;background:#ECEAE3;border-radius:3px;padding:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">
+<h3 class="serif" style="margin:0;font-size:26px;font-weight:600">What we look for</h3>
+<p style="margin:0;font-size:17px;line-height:1.55">Founders who know the customer firsthand.</p>
+<p style="margin:0;font-size:17px;line-height:1.55">A product already in someone's hands.</p>
+<p style="margin:0;font-size:17px;line-height:1.55">A market that Latin America makes harder, and better.</p>
 </div>
 </section>
 
-<section id="team" style="padding:128px 64px;background:#F2F2F0">
-<p class="kick" style="margin:0;color:#E5007E">Team</p>
-<h2 style="margin:16px 0 56px;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em">Three people, one decision table.</h2>
+<section id="team" style="padding:128px 64px;background:#ECEAE3">
+<p class="kick" style="margin:0">Team</p>
+<h2 class="serif" style="margin:16px 0 56px;font-size:48px;line-height:1.1">Three people, one decision table.</h2>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
 <sc-for list="{{team}}" as="m" hint-placeholder-count="3">
-<article style="background:#fff;box-shadow:0 0 0 1px #0B0B0C">
-<div style="aspect-ratio:5/4;display:grid;place-items:center;background:{{m.color}}"><span style="background:#fff;box-shadow:0 0 0 1px #0B0B0C;width:132px;height:132px;display:grid;place-items:center;font-size:52px;font-weight:800;letter-spacing:-.03em">{{m.initials}}</span></div>
-<div style="padding:24px 28px 28px"><h3 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em">{{m.name}}</h3><p style="margin:6px 0 0;font-size:15px;font-weight:700;color:#4A4A4D">{{m.role}}</p><p style="margin:14px 0 0;font-size:17px;line-height:1.5">{{m.bio}}</p></div>
+<article style="background:#F6F5F1;border-radius:3px;padding:32px;display:flex;flex-direction:column;gap:20px">
+<span class="serif" aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:#13213A;color:#F6F5F1;display:grid;place-items:center;font-size:26px">{{m.initials}}</span>
+<div><h3 class="serif" style="margin:0;font-size:24px;font-weight:600">{{m.name}}</h3><p class="kick" style="margin:8px 0 0;font-size:11px">{{m.role}}</p><p style="margin:14px 0 0;font-size:16px;line-height:1.55;color:#55607A">{{m.bio}}</p></div>
 </article>
 </sc-for>
 </div>
 </section>
 
 <section id="faq" style="padding:128px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
-<div style="grid-column:1/5"><p class="kick" style="margin:0;color:#E5007E">FAQ</p><h2 style="margin:16px 0 0;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em">Before you send it.</h2></div>
-<div style="grid-column:6/13;border-bottom:2px solid #0B0B0C">
+<div style="grid-column:1/5"><p class="kick" style="margin:0">FAQ</p><h2 class="serif" style="margin:16px 0 0;font-size:48px;line-height:1.1">Before you send it.</h2></div>
+<div style="grid-column:6/13;border-bottom:1px solid #CFCBC1">
 <sc-for list="{{faq}}" as="f" hint-placeholder-count="6">
-<details style="border-top:2px solid #0B0B0C;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:16px;font-size:21px;font-weight:700"><span>{{f.q}}</span><span aria-hidden="true">+</span></summary><p style="margin:14px 0 0;font-size:17px;line-height:1.55;max-width:620px">{{f.a}}</p></details>
+<details style="border-top:1px solid #CFCBC1;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:16px;font-size:19px;font-weight:600"><span>{{f.q}}</span><span aria-hidden="true" style="color:#B0613A">+</span></summary><p style="margin:14px 0 0;font-size:16px;line-height:1.6;max-width:620px;color:#55607A">{{f.a}}</p></details>
 </sc-for>
 </div>
 </section>
 
-<section id="pitch" class="lam" style="padding:120px 64px">
-<div style="max-width:800px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:56px">
-<p class="kick" style="margin:0;color:#E5007E">Pitch us</p>
-<h2 style="margin:14px 0 32px;font-size:52px;line-height:1.02;font-weight:800;letter-spacing:-.03em">Send your pitch.</h2>
+<section id="pitch" style="padding:120px 64px;background:#ECEAE3">
+<div style="max-width:800px;margin:0 auto;background:#fff;border-radius:3px;padding:56px;box-shadow:0 1px 2px rgba(19,33,58,.06)">
+<p class="kick" style="margin:0">Pitch us</p>
+<h2 class="serif" style="margin:14px 0 32px;font-size:44px;line-height:1.1">Send your pitch.</h2>
 <form name="pitch" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
 <label class="field">Name<input type="text" autocomplete="name"></label>
 <label class="field">Work email<input type="email" autocomplete="email"></label>
@@ -132,28 +132,39 @@ details summary{cursor:pointer;list-style:none}
 <label class="field">Sector<select><option>Mobility &amp; energy</option><option>Fintech infrastructure</option><option>Applied AI</option><option>Other</option></select></label>
 <label class="field">Stage<select><option>Pre-seed</option><option>Seed</option></select></label>
 <label class="field" style="grid-column:1/3">What you build, in three lines<textarea rows="4" style="height:auto;padding:12px 14px"></textarea></label>
-<button type="button" style="grid-column:1/3;height:58px;background:#0B0B0C;color:#fff;border:0;font:inherit;font-size:17px;font-weight:700;cursor:pointer">Send pitch</button>
+<button type="button" class="btn" style="grid-column:1/3;height:56px;font-size:16px">Send pitch</button>
 </form>
-<p style="margin:16px 0 0;font-size:14px;color:#4A4A4D">We reply within two weeks. We use your details only to review your pitch; see the <a href="#">Privacy Policy</a>.</p>
+<p style="margin:16px 0 0;font-size:14px;color:#55607A">We reply within two weeks. We use your details only to review your pitch; see the <a href="#">Privacy Policy</a>.</p>
 </div>
 </section>
 
-<footer style="background:#0B0B0C;color:#fff;padding:72px 64px 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;font-size:16px;line-height:1.65">
-<div style="grid-column:1/6"><p style="margin:0;font-weight:800;font-size:22px;letter-spacing:-.01em">EMOBER ANGELS LLC</p><p style="margin:10px 0 0;color:#B9B9BC">A Delaware limited liability company.<br>Ember Lane, Brickell, Miami, Florida</p></div>
-<div style="grid-column:6/9"><p class="kick" style="margin:0;color:#B9B9BC">Contact</p><p style="margin:12px 0 0"><a href="#" style="color:#fff">hello@emoberangels.com</a><br><a href="#" style="color:#fff">pitch@emoberangels.com</a><br><a href="#" style="color:#fff">LinkedIn</a></p></div>
-<div style="grid-column:9/13"><p class="kick" style="margin:0;color:#B9B9BC">Legal</p><p style="margin:12px 0 0"><a href="#" style="color:#fff">Privacy Policy</a><br><a href="#" style="color:#fff">Terms of Use</a></p></div>
-<p style="grid-column:1/13;margin:56px 0 0;padding-top:24px;border-top:1px solid #3A3A3D;color:#B9B9BC;font-size:14px">Emober Angels LLC invests only its members' own capital. Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any security. © 2026 Emober Angels LLC.</p>
+<footer style="background:#13213A;color:#F6F5F1;padding:72px 64px 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;font-size:15px;line-height:1.7">
+<div style="grid-column:1/6"><p class="serif" style="margin:0;font-size:22px;font-weight:600">Emober Angels LLC</p><p style="margin:10px 0 0;color:#9AA3B8">A Delaware limited liability company.<br>Ember Lane, Brickell, Miami, Florida</p></div>
+<div style="grid-column:6/9"><p class="kick" style="margin:0;color:#D9A27E">Contact</p><p style="margin:12px 0 0"><a href="#" style="color:#F6F5F1">hello@emoberangels.com</a><br><a href="#" style="color:#F6F5F1">pitch@emoberangels.com</a><br><a href="#" style="color:#F6F5F1">LinkedIn</a></p></div>
+<div style="grid-column:9/13"><p class="kick" style="margin:0;color:#D9A27E">Legal</p><p style="margin:12px 0 0"><a href="#" style="color:#F6F5F1">Privacy Policy</a><br><a href="#" style="color:#F6F5F1">Terms of Use</a></p></div>
+<p style="grid-column:1/13;margin:56px 0 0;padding-top:24px;border-top:1px solid #34425E;color:#9AA3B8;font-size:13px">Emober Angels LLC invests only its members' own capital. Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any security. © 2026 Emober Angels LLC.</p>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6300}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
+      thesis: [
+        { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
+        { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
+        { img: '/_blob/5af4c4c9a6f6556fa434b0e73b6f7a33', alt: 'A dispatcher plans delivery routes on a laptop in a small logistics office', name: 'Applied AI', text: 'Software that takes real work off operations teams.' }
+      ],
+      steps: [
+        { when: '01 · Day 0', name: 'Pitch', text: 'Your deck and three lines on what you build.' },
+        { when: '02 · Within 2 weeks', name: 'First call', text: 'Thirty minutes with a partner.' },
+        { when: '03 · 2–4 weeks', name: 'Diligence', text: 'Customers, numbers and references.' },
+        { when: '04 · Decision', name: 'Check', text: 'A SAFE or priced-round documents, signed.' }
+      ],
       team: [
-        { initials: 'MR', color: '#E5007E', name: 'Mateo Ríos Calderón', role: 'Managing Member', bio: 'Former operator in urban mobility. Leads sourcing and makes the final call.' },
-        { initials: 'LM', color: '#00A651', name: 'Lucía Montenegro', role: 'Investment Partner', bio: 'Background in fintech product and credit. Runs diligence.' },
-        { initials: 'DF', color: '#0057B8', name: 'Daniel Ferreyra', role: 'Operations & Compliance', bio: 'Handles legal documents, closings and portfolio reporting.' }
+        { initials: 'MR', name: 'Mateo Ríos Calderón', role: 'Managing Member', bio: 'Former operator in urban mobility. Leads sourcing and makes the final call.' },
+        { initials: 'LM', name: 'Lucía Montenegro', role: 'Investment Partner', bio: 'Background in fintech product and credit. Runs diligence.' },
+        { initials: 'DF', name: 'Daniel Ferreyra', role: 'Operations & Compliance', bio: 'Handles legal documents, closings and portfolio reporting.' }
       ],
       faq: [
         { q: 'Do you lead rounds?', a: 'No. We co-invest alongside a lead and move on their terms.' },
