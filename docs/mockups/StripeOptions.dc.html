@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stripe floor treatments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:#0B0B0C}
+.a{background-image:repeating-linear-gradient(90deg,transparent 0 1.5px,#fff 1.5px 8px),linear-gradient(90deg,#0B0B0C 0 58%,#E5007E 58% 74%,#0B0B0C 74%)}
+.b{background-image:repeating-linear-gradient(90deg,transparent 0 3px,#fff 3px 8px),linear-gradient(90deg,#E5007E,#FF6A13 34%,#00A651 66%,#0057B8)}
+.c{background-image:repeating-linear-gradient(90deg,transparent 0 3px,#fff 3px 8px),linear-gradient(#0057B8,#0057B8)}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1440px;background:#F2F2F0;padding:56px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<h1 style="margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em">Stripe floor: three treatments</h1>
+
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:16px"><span style="font-size:28px;font-weight:800">{{o.id}}</span><span style="font-size:22px;font-weight:700">{{o.name}}</span><span style="font-size:17px;color:#4A4A4D">{{o.note}}</span></div>
+<div style="position:relative;height:560px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0B0B0C">
+<div class="{{o.cls}}" aria-hidden="true" style="position:absolute;left:-40%;right:-40%;bottom:-170px;height:640px;transform:perspective(900px) rotateX(62deg);transform-origin:bottom"></div>
+<div style="position:absolute;left:56px;top:40px;width:720px;background:#fff;box-shadow:0 0 0 1px #0B0B0C;padding:40px 44px">
+<p class="kick" style="margin:0;color:#E5007E">Angel investing · own capital</p>
+<p style="margin:14px 0 0;font-size:60px;line-height:.98;font-weight:800;letter-spacing:-.035em">Early checks for founders building what Latin America runs on.</p>
+</div>
+<div style="position:absolute;right:56px;top:40px;width:300px;background:#0B0B0C;color:#fff;padding:28px"><p class="kick" style="margin:0;color:#B9B9BC">Check size</p><p style="margin:8px 0 0;font-size:44px;font-weight:800;letter-spacing:-.03em">$25K–$100K</p></div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { opts: [
+      { id: 'A', cls: 'a', name: 'Ink hairlines, one color zone', note: 'Fine black lines like an engraving; magenta only in one band. The most sober.' },
+      { id: 'B', cls: 'b', name: 'Chromatic gradient lamellae', note: 'Thin lines whose color shifts gradually, magenta to blue. No hard color blocks, so no test-pattern look.' },
+      { id: 'C', cls: 'c', name: 'One color per section', note: 'Monochrome blue lamellae here; each section takes one of the four colors. The most corporate.' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
