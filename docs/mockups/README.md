@@ -31,3 +31,16 @@ Este bloque usa a propósito el mundo visual de MOBI (manual de marca, págs. 23
   - 62 → 100 %: acelera y sale hacia `translateX(70%) scale(.86)` (`cubic-bezier(.75,0,.88,.1)`).
   - Cada panel tiene `overflow:hidden`.
   - Sin soporte (Firefox) o con `prefers-reduced-motion`: estático y visible.
+
+## Thesis: carrusel de tarjetas (contexto para la Fase 3)
+
+Basado en la referencia de BTO Digital que pasó el usuario.
+
+- **Encabezado centrado:** título serif con "inside." en cursiva cobre claro y una línea de datos debajo (etapa · ticket · geografía). Reemplaza la fila de `dl` anterior.
+- **Tarjetas:** 420×540 en desktop y 300×420 en móvil, con radio de 16 px. La foto ocupa toda la tarjeta en duotono: `grayscale` más una capa de color con `mix-blend-mode: color`.
+  - Mobility va en verde `#3E7A66`, Fintech en cobre `#B0613A` y Applied AI en cobalto `#3552A8`.
+  - Un degradado oscuro abajo sostiene el título blanco, la descripción y el botón píldora "Pitch us" (va a `#pitch`).
+- **Carrusel en bucle:** en desktop se ven 3 tarjetas completas y asoman las de los extremos (clones `aria-hidden`), con flechas circulares a los lados. En móvil se ve una tarjeta, asoma la siguiente, y hay una flecha y puntos.
+  - En el sitio real: `scroll-snap` horizontal, flechas que mueven una tarjeta, teclado y swipe.
+  - Hover: la foto hace un zoom suave (1.04).
+- **Pendiente: el sujeto "sale" de la tarjeta por arriba**, como en la referencia. Hace falta un PNG recortado (sin fondo) de cada foto.
