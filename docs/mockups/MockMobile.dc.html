@@ -63,13 +63,29 @@ details summary{cursor:pointer;list-style:none}
 </div>
 </section>
 
-<section id="about" style="padding:72px 20px">
+<section id="about" style="padding:80px 0 0">
+<header style="padding:0 20px;text-align:center">
 <p class="kick" style="margin:0">About</p>
-<h2 class="serif" style="margin:12px 0 24px;font-size:30px;line-height:1.12">An angel vehicle with one source of money: ours.</h2>
-<img src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:28% 50%;display:block;border-radius:3px;filter:saturate(.72)">
-<p style="margin:24px 0 0;font-size:17px;line-height:1.6"><b style="font-weight:600">Mission.</b> Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p>
-<p style="margin:16px 0 0;font-size:17px;line-height:1.6"><b style="font-weight:600">Vision.</b> A region where good companies don't stall for lack of a first check.</p>
-<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #B0613A;font-size:15px;line-height:1.55;color:#55607A">Emober Angels LLC invests only its members' own capital. We do not accept outside investors, manage third-party funds, or offer securities to the public.</p>
+<h2 class="serif" style="margin:14px 0 0;font-size:32px;line-height:1.12">An angel vehicle with one source of money: <em style="font-style:italic;color:#9A512E">ours.</em></h2>
+<span aria-hidden="true" style="display:block;width:44px;height:2px;background:#B0613A;margin:24px auto 0"></span>
+</header>
+<img src="/_blob/00c2ba54cd564f2a8c539c6ac76f1740" alt="A delivery rider on an electric motorcycle waits at a crosswalk on a street in Lima" loading="lazy" style="margin-top:48px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;display:block;filter:saturate(.72)">
+<div style="background:#13213A;color:#F6F5F1;padding:40px 20px">
+<p class="kick" style="margin:0;color:#D9A27E">Mission</p>
+<p class="serif" style="margin:12px 0 0;font-size:22px;line-height:1.35">Back early founders building practical technology for Latin America and its U.S. diaspora, with patient capital and hands-on help.</p>
+</div>
+<div style="background:#ECEAE3;padding:40px 20px">
+<p class="kick" style="margin:0">Vision</p>
+<p class="serif" style="margin:12px 0 0;font-size:22px;line-height:1.35">A region where good companies don't stall for lack of a first check.</p>
+</div>
+<div style="padding:48px 20px 72px">
+<h3 class="serif" style="margin:0;font-size:24px">Our own capital, only.</h3>
+<ul style="list-style:none;margin:20px 0 0;padding:0">
+<sc-for list="{{pledges}}" as="p" hint-placeholder-count="3">
+<li style="padding:16px 0;border-top:1px solid #CFCBC1;display:flex;gap:14px"><span class="serif" aria-hidden="true" style="color:#B0613A;font-size:16px">{{p.n}}</span><div><p style="margin:0;font-size:17px;font-weight:600">{{p.t}}</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#55607A">{{p.d}}</p></div></li>
+</sc-for>
+</ul>
+</div>
 </section>
 
 <section id="thesis" style="background:#13213A;color:#F6F5F1;padding:72px 20px">
@@ -151,10 +167,15 @@ details summary{cursor:pointer;list-style:none}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":7200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":7700}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
+      pledges: [
+        { n: '01', t: 'No outside investors', d: "Every dollar we invest comes from Emober Angels LLC's members." },
+        { n: '02', t: 'No third-party funds', d: 'We do not manage or pool money for anyone else.' },
+        { n: '03', t: 'No public offering', d: 'Nothing on this site is an offer to sell securities.' }
+      ],
       thesis: [
         { img: '/_blob/75ddc73e7d55be3794d8fea6c8a855e0', alt: 'A rider swaps a battery at a lit cabinet on a wet sidewalk at night', name: 'Mobility & energy', text: 'Electric fleets, charging and battery swap, and the logistics that move cities.' },
         { img: '/_blob/1a48fcb2a25b902f5022aa2b4a656358', alt: 'A market vendor holds up a phone to take a QR payment over a fruit stall', name: 'Fintech infrastructure', text: 'Payments, credit and compliance rails for businesses banks overlook.' },
