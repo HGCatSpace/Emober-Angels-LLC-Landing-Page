@@ -10,7 +10,7 @@ OUT = Path(__file__).parent.parent / "site" / "img"
 
 # source file -> widths to emit; never upscale past the source
 JOBS = {
-    "hero-road.png": (960, 1536),
+    "hero-road.png": (960, 1200, 1536),
     "about-lima-rider.png": (800, 1672),
     # Thesis cards: shown at fixed framings (DESIGN.md), so one full-size file each
     "thesis-mobility.png": (1448,),

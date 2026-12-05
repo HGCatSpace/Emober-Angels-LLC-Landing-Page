@@ -23,7 +23,7 @@ def build(src: Path, header: str, footer: str) -> str:
     description = block(text, r"<!-- description: (.*?) -->")
     main = block(text, r"(<main.*</main>)")
     canonical = "" if src.stem == "404" else f'\n<link rel="canonical" href="{BASE}{src.name}">'
-    return f"""<!doctype html>
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
