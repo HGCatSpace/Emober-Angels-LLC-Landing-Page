@@ -61,3 +61,6 @@ Basado en la referencia de BTO Digital que pasó el usuario.
 - **Fotos**: los integrantes son ficticios, así que no se usan retratos generados con IA. Hay un retrato de relleno (silueta en navy con aro cobre, `aria-label` "Photo of … (pending)").
   - Especificación para las fotos reales: hombros arriba, fondo neutro, misma luz para los tres, mínimo 400×400.
 - **En el sitio real**: el hover también se activará con `:focus-within`, porque la tarjeta tendrá un enlace (LinkedIn).
+
+## Hero: tamaño de los globos (ajuste)
+Se agrandaron para que se lean, manteniendo el orden por perspectiva (el más cercano es el más grande). En desktop, nombre/etiqueta: Pitch 24/12 px, First call 20/11 px, Diligence 17/10 px. En móvil: 21/11, 17/10 y 15 px. Las puntas (`--s`) crecieron 2–3 px. Las posiciones no cambian.
