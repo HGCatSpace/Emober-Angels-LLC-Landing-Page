@@ -118,11 +118,18 @@ Lo escribí yo, inspirado en el tono de Precursor y Weekend Fund; no copié text
   | Lucía Montenegro | Investment Partner | Background in fintech product and credit; runs diligence. |
   | Daniel Ferreyra | Operations & Compliance | Handles legal docs, closings and portfolio reporting. |
 
-## 7. Datos abiertos (hay que definirlos antes de Mercury, no antes del diseño)
+## 7. Datos de la entidad (inventados)
 
-- [ ] Estado de constitución (¿Delaware, Wyoming, Florida…?) y fecha.
-- [ ] Dirección física real de operación.
-- [ ] Dominio y email (p. ej. `hello@emoberangels.com`).
-- [ ] **Reemplazar el equipo ficticio** por los miembros reales con ≥ 25 % y el control operativo.
-- [ ] LinkedIn de la empresa.
-- [ ] Revisión legal del disclaimer de no-oferta (no es asesoría legal).
+Decisión del usuario (2026-12-05): no hay datos del cliente, así que **todos los datos de la entidad se inventan** en esta etapa y no necesitan verificación. Los uso en el diseño y el desarrollo:
+
+| Dato | Valor (ficticio) | Nota |
+|---|---|---|
+| Nombre legal | EMOBER ANGELS LLC | |
+| Constitución | Delaware limited liability company, 2026 | Es lo habitual para vehículos de inversión |
+| Oficina | 77 Ember Lane, Suite 300, Miami, FL 33131 | Calle inventada para no apuntar a una dirección real; Miami encaja con el foco LatAm |
+| Dominio | emoberangels.com | No resuelve en DNS (posiblemente libre). `emober.com` ya es de otro dueño |
+| Email | hello@emoberangels.com · pitch@emoberangels.com | |
+| LinkedIn | linkedin.com/company/emober-angels | Placeholder, sin verificar |
+| Equipo | Ver §6 | Ficticio |
+
+Si el sitio se llega a usar en una solicitud real, hay que cambiar todos estos datos por los verdaderos y hacer revisar el disclaimer de no-oferta por un abogado. Mientras tanto, la demo queda con `noindex`.

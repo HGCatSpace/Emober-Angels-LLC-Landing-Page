@@ -34,7 +34,7 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 - One-page site plus Privacy, Terms and 404. The pitch form is the only data capture.
 - Must never read as a crowdfunding or investor-capture platform: no investor login, no "invest with us", no minimum-investment language.
 - The demo deploy stays `noindex` until real data replaces the placeholders.
-- Undecided: state of formation, physical address, domain/email, LinkedIn, final thesis wording.
+- No client data exists. All entity data is invented for this stage and needs no verification (user decision, 2026-12-05): Delaware LLC formed 2026; office at 77 Ember Lane, Suite 300, Miami, FL 33131 (fictional street); domain emoberangels.com; hello@ / pitch@emoberangels.com; LinkedIn /company/emober-angels.
 
 ## Brand Commitments
 
@@ -44,7 +44,7 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 ## Evidence on Hand
 
 - None yet: no portfolio, no traction figures, no testimonials, no press. Future work must not fabricate any of these.
-- **Team: fictional demo placeholders** (Mateo Ríos Calderón, Lucía Montenegro, Daniel Ferreyra), chosen by the user for the demo only. They must be replaced by the real members before the site is used in the Mercury application.
+- **Team: fictional demo placeholders** (Mateo Ríos Calderón, Lucía Montenegro, Daniel Ferreyra), chosen by the user for the demo only. Like the entity data above, they are fictional and would need replacing before any real use.
 
 ## Product Principles
 
