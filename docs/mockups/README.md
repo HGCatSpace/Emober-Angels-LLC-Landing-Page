@@ -62,5 +62,10 @@ Basado en la referencia de BTO Digital que pasó el usuario.
   - Especificación para las fotos reales: hombros arriba, fondo neutro, misma luz para los tres, mínimo 400×400.
 - **En el sitio real**: el hover también se activará con `:focus-within`, porque la tarjeta tendrá un enlace (LinkedIn).
 
-## Hero: tamaño de los globos (ajuste)
-Se agrandaron para que se lean, manteniendo el orden por perspectiva (el más cercano es el más grande). En desktop, nombre/etiqueta: Pitch 24/12 px, First call 20/11 px, Diligence 17/10 px. En móvil: 21/11, 17/10 y 15 px. Las puntas (`--s`) crecieron 2–3 px. Las posiciones no cambian.
+## Hero: globos con perspectiva
+Los tres globos son **el mismo objeto**: igual tipografía (desktop: etiqueta 13 px y nombre 26 px; móvil: 12 y 22 px), igual padding y el mismo ancho mínimo (148 px en desktop, 128 px en móvil). La distancia en el camino se expresa solo con `scale`: Pitch 1, First call 0,84 y Diligence 0,70. Como un objeto real alejándose, también se achican la punta y la sombra.
+
+- **Por qué se ve bien escalado**: el escalado parte de la punta del pin. Gracias a `transform-origin: 0 0`, después del `translate(-50%,-100%)` la punta sigue clavada en el mismo punto del camino.
+- **Por qué `scale` y no `transform`**: la propiedad individual `scale` se combina con la animación `rise` sin pisarla.
+- **Tamaño efectivo de Diligence**: 18 px el nombre y 9 px la etiqueta en desktop; en móvil, 15 px y 8 px.
+- **Posiciones en móvil**: se separaron (432, 344 y 262 px) para que no se toquen.
