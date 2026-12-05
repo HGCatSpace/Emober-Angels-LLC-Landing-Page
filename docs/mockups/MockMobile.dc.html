@@ -63,6 +63,27 @@ a{color:#13213A}a:hover{color:#9A512E}
 .pill:hover{background:#F6F5F1;color:#13213A}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(246,245,241,.82);color:#13213A;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);cursor:pointer}
 details summary{cursor:pointer;list-style:none}
+/* Team: business cards lying on the table (#ECEAE3). Shadows sit in the card's own plane, so at rest they read as cast on the table */
+.bslot{position:relative}
+.bc{position:absolute;inset:0;border-radius:6px;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
+.bc.back{background:#13213A;display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;color:#F6F5F1}
+.bc.back::after{content:"";position:absolute;right:20px;top:58px;width:64px;height:2px;background:#B0613A}
+.bc.front{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#F6F5F1}
+.bc.front::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(0,0,0,0) 70%,rgba(19,33,58,.06))}
+.bc .l{position:relative;background:#13213A;color:#F6F5F1;display:flex;flex-direction:column;justify-content:space-between}
+.bc .l::after,.bc .r::after{content:"";position:absolute;left:0;right:0;bottom:var(--rule)}
+.bc .l::after{height:3px;background:#B0613A}.bc .r::after{height:2px;background:#13213A}
+.bc .r{position:relative;display:flex;flex-direction:column}
+.ph{display:grid;place-items:end center;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px #D9A27E}
+.ph svg{width:82%;height:82%}
+.bslot{width:320px;height:188px}
+.bc.front{transform:rotate(-2deg);box-shadow:0 1px 0 rgba(19,33,58,.22),0 2px 3px rgba(19,33,58,.16),6px 12px 16px -6px rgba(19,33,58,.34),16px 28px 36px -14px rgba(19,33,58,.24)}
+.bc.back{transform:translate(24px,-18px) rotate(4deg);box-shadow:0 1px 0 rgba(0,0,0,.3),6px 10px 14px -6px rgba(19,33,58,.3)}
+.bc.back::after{top:50px;right:16px;width:48px}
+/* no hover on touch: each card lies tilted on the table and turns to face you as it scrolls to the middle of the screen */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+.bc.front{animation:face linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+@keyframes face{from{transform:perspective(1000px) rotateX(36deg) rotateZ(-10deg)}to{transform:rotate(-2deg)}}}}
 </style>
 </helmet>
 <div style="width:390px;background:#F6F5F1">
@@ -153,16 +174,9 @@ details summary{cursor:pointer;list-style:none}
 </div>
 </section>
 
-<section id="team" style="padding:72px 20px;background:#ECEAE3">
-<p class="kick" style="margin:0">Team</p>
-<h2 class="serif" style="margin:12px 0 28px;font-size:30px;line-height:1.12">Three people, one decision table.</h2>
-<div style="display:flex;flex-direction:column;gap:12px">
-<sc-for list="{{team}}" as="m" hint-placeholder-count="3">
-<article style="background:#F6F5F1;border-radius:3px;padding:20px;display:flex;gap:16px;align-items:flex-start">
-<span class="serif" aria-hidden="true" style="width:52px;height:52px;flex:none;border-radius:50%;background:#13213A;color:#F6F5F1;display:grid;place-items:center;font-size:19px">{{m.initials}}</span>
-<div><h3 class="serif" style="margin:0;font-size:19px;font-weight:600">{{m.name}}</h3><p class="kick" style="margin:6px 0 0;font-size:10px">{{m.role}}</p><p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#55607A">{{m.bio}}</p></div>
-</article>
-</sc-for>
+<section id="team" style="padding:72px 20px 88px;background:#ECEAE3;overflow:hidden"><header style="text-align:center"><p class="kick" style="margin:0">Team</p><h2 class="serif" style="margin:14px 0 0;font-size:32px;line-height:1.12">The three people who <em style="font-style:italic;color:#9A512E">read</em> your pitch.</h2><p style="margin:16px 0 0;font-size:16px;line-height:1.5;color:#55607A;text-wrap:balance">Former operators in mobility and fintech, plus compliance · Every pitch is read by a partner, not a screener</p></header>
+<div style="margin-top:56px;display:flex;flex-direction:column;align-items:flex-start;gap:52px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3"><article class="bslot" style="--rule:14px"><div class="bc back" aria-hidden="true" style="padding:16px"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#F6F5F1"/><path d="M6 23 12.6 7h2.8L22 23" fill="none" stroke="#B0613A" stroke-width="1.6"/><path d="M14 23v-3.2M14 17.4v-2.2M14 13v-1.6" stroke="#13213A" stroke-width="1.2"/></svg></div><div class="bc front"><div class="l" style="padding:16px 16px calc(14px + 14px)"><span class="ph" role="img" aria-label="Photo of {{m.name}} (pending)" style="width:44px;height:44px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#9AA3B8"/><path d="M6 38c1.5-8.5 7.2-13 14-13s12.5 4.5 14 13z" fill="#9AA3B8"/></svg></span><div><h3 class="serif" style="margin:0;font-size:16px;line-height:1.15;font-weight:600">{{m.name}}</h3><p class="kick" style="margin:6px 0 0;font-size:9px;color:#D9A27E">{{m.role}}</p></div></div><div class="r" style="padding:16px"><div style="display:flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#13213A"/><path d="M6 23 12.6 7h2.8L22 23" fill="none" stroke="#B0613A" stroke-width="1.6"/><path d="M14 23v-3.2M14 17.4v-2.2M14 13v-1.6" stroke="#F6F5F1" stroke-width="1.2"/></svg><span class="serif" style="font-size:12px;font-weight:600">Emober Angels</span></div><p style="margin:12px 0 0;font-size:12px;line-height:1.45;color:#55607A">{{m.bio}}</p></div></div></article></sc-for>
 </div>
 </section>
 
@@ -203,7 +217,7 @@ details summary{cursor:pointer;list-style:none}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":7700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8200}}'>
 class Component extends DCLogic {
   thesisData() {
     return [

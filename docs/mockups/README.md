@@ -45,3 +45,19 @@ Basado en la referencia de BTO Digital que pasó el usuario.
 - **Carrusel en bucle:** en desktop se ven 3 tarjetas completas y asoman las de los extremos (clones `aria-hidden`), con flechas circulares. En móvil se ve una tarjeta, asoma la siguiente, y hay una flecha y puntos.
   - En el sitio real: `scroll-snap` horizontal, flechas, teclado y swipe.
 
+
+## Team: tarjetas de presentación sobre la mesa
+
+- **Encabezado** centrado, igual que About y Thesis: "The three people who *read* your pitch." con "read" en cursiva cobre, y debajo el subtítulo "Former operators in mobility and fintech, plus compliance · Every pitch is read by a partner, not a screener".
+- **Tarjeta** (referencia: tarjeta dividida azul marino y claro): proporción de tarjeta de presentación, 380×224 en desktop y 320×188 en móvil.
+  - Mitad izquierda `#13213A`: foto, nombre y rol en cobre claro.
+  - Mitad derecha `#F6F5F1`: logo y bio.
+  - Abajo dos líneas: cobre bajo la mitad azul y azul bajo la mitad clara.
+  - Un brillo diagonal muy suave simula el papel.
+- **Reverso**: una segunda tarjeta azul marino asoma detrás de cada una, con el logo y una línea cobre.
+- **3D sin 3D real**: cada tarjeta lleva `perspective(1300px) rotateX(36deg) rotateZ(-10deg)`, como si estuviera sobre la mesa (`#ECEAE3`) y la miraras en diagonal. Las sombras están en el plano de la tarjeta, así que se leen como proyectadas sobre la mesa: contacto pegado y sombra larga hacia abajo a la derecha.
+- **Hover (desktop)**: la tarjeta se pone de frente, sube 22 px y crece al 107 %. La sombra pasa a ser la de una tarjeta levantada. El reverso se desliza un poco más hacia afuera.
+- **Móvil (sin hover)**: animación por scroll (`animation-timeline: view()`). Cada tarjeta entra inclinada y queda de frente al llegar a ~45 % de la pantalla. Sin soporte o con `prefers-reduced-motion`, quedan de frente.
+- **Fotos**: los integrantes son ficticios, así que no se usan retratos generados con IA. Hay un retrato de relleno (silueta en navy con aro cobre, `aria-label` "Photo of … (pending)").
+  - Especificación para las fotos reales: hombros arriba, fondo neutro, misma luz para los tres, mínimo 400×400.
+- **En el sitio real**: el hover también se activará con `:focus-within`, porque la tarjeta tendrá un enlace (LinkedIn).
