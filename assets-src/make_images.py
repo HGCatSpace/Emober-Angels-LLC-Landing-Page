@@ -12,6 +12,9 @@ OUT = Path(__file__).parent.parent / "site" / "img"
 JOBS = {
     "hero-road.png": (960, 1200, 1536),
     "about-lima-rider.png": (800, 1672),
+    # MOBI block: official color logo and the swap-station photo, both taken from MOBI's brand manual
+    "mobi-logo.png": (400,),
+    "mobi-swap-station.png": (800, 1385),
     # Thesis cards: shown at fixed framings (DESIGN.md), so one full-size file each
     "thesis-mobility.png": (1448,),
     "thesis-mobility-cutout.webp": (1448,),

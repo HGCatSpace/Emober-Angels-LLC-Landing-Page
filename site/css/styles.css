@@ -175,7 +175,7 @@ a:hover{color:var(--copper-deep)}
 .tape{display:inline-block;padding:10px 22px 8px;font:400 26px/1 "Permanent Marker",cursive;letter-spacing:.04em;text-transform:uppercase;color:#000;rotate:-2deg;clip-path:polygon(0 14%,4% 0,10% 9%,17% 1%,25% 8%,34% 0,43% 7%,52% 1%,61% 9%,70% 0,79% 7%,88% 1%,95% 8%,100% 0,98% 52%,100% 100%,93% 91%,85% 100%,76% 92%,67% 100%,58% 93%,48% 100%,39% 92%,30% 100%,21% 93%,12% 100%,5% 91%,0 100%,2% 50%)}
 .pane-mission .tape{background:#00E1BB}
 .pane-vision .tape{background:#fff;rotate:1.5deg}
-.moto{margin-top:20px;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:84%;font-weight:650;font-size:clamp(27px,2.65vw,38px);line-height:1.15}
+.moto{text-wrap:balance;margin-top:20px;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:84%;font-weight:650;font-size:clamp(27px,2.65vw,38px);line-height:1.15}
 .scribble{position:relative;white-space:nowrap}
 .scribble svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em}
 .mframe{position:relative;filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
@@ -183,6 +183,21 @@ a:hover{color:var(--copper-deep)}
 .mframe img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:28% 50%;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
 .mframe .corner{position:absolute;width:96px;height:96px;fill:none;stroke:#00E1BB;stroke-width:3}
 .mframe .c1{left:-12px;top:-12px}.mframe .c2{right:-12px;bottom:-12px;rotate:180deg}
+/* MOBI subscription (black band) and promise (white band), below the photo and panes */
+.kit-copy{padding:44px 20px 8px;color:#fff}
+.kit .tape{background:#FFB400;white-space:nowrap;font-size:clamp(20px,5.6vw,26px)}
+.kit-list{list-style:none;margin:24px 0 0;padding:0;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:90%;font-weight:600;font-size:19px}
+.kit-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
+.kit-list li::before{content:"";flex:none;width:9px;height:9px;border:solid #00E1BB;border-width:2.5px 2.5px 0 0;rotate:45deg}
+.kit .mframe img{object-position:50% 50%}
+.promise{padding:44px 20px 36px;background:#fff;color:#000}
+.promise .tape{background:#00E1BB;rotate:1.5deg}
+.commit{list-style:none;margin:28px 0 0;padding:0}
+.commit li{padding:14px 0;border-top:2px solid #000;font-size:16px;line-height:1.45;color:#2A2A2A}
+.commit b{display:block;margin-bottom:4px;font:700 22px/1.1 Archivo,"Arial Narrow",sans-serif;font-stretch:90%;color:#7200A6}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.sign img{width:132px;height:auto}
+.sign span{font:400 22px/1.2 "Permanent Marker",cursive;rotate:-2deg}
 /* Scroll-driven ride: bursts in from the left and brakes, holds, then accelerates out to the right (the way the bike faces) */
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
   .ride{animation:ride linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
@@ -213,6 +228,14 @@ a:hover{color:var(--copper-deep)}
   .shot .mframe,.shot picture{height:100%}
   .shot img{height:100%;aspect-ratio:auto}
   .panes{display:flex;flex-direction:column}
+  .kit{display:grid;grid-template-columns:5fr 7fr;align-items:center}
+  .kit-copy{padding:64px 0 64px clamp(40px,4.45vw,64px)}
+  .kit-list{font-size:22px}
+  .promise{display:grid;grid-template-columns:5fr 7fr;column-gap:56px;align-items:end;padding:72px clamp(40px,4.45vw,64px) 56px}
+  .commit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0}
+  .sign{grid-column:1/-1;justify-content:space-between;margin-top:56px;padding-top:28px;border-top:1px solid #E5E5E5}
+  .sign img{width:168px}
+  .sign span{font-size:30px}
   .pane{flex:1;min-height:380px;display:flex;flex-direction:column;justify-content:center;padding:64px clamp(40px,4.45vw,64px) 56px}
   .moto{margin-top:26px;line-height:1.12}
   .pledges{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding:72px var(--gutter) 128px}
