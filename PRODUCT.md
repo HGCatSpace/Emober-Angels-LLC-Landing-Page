@@ -39,7 +39,7 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 ## Brand Commitments
 
 - Legal name: **EMOBER ANGELS LLC** (display: "Emober Angels").
-- No existing logo, palette or typography: the user granted full freedom to create them.
+- Identity created in Phase 2 (2026-12-05) and approved by the user: the A-road isotype, the "EMOBER ANGELS" serif wordmark and the navy and copper palette. See DESIGN.md and docs/brand/README.md.
 
 ## Evidence on Hand
 
