@@ -63,3 +63,9 @@ if (track) {
   // desktop opens on the middle line so all three show; small screens open on the first
   show(real[matchMedia('(min-width: 1024px)').matches ? 1 : 0]);
 }
+
+// "Pitch us" on a Thesis card opens the pitch form with that card's sector already chosen
+document.addEventListener('click', (e) => {
+  const pill = e.target.closest('[data-sector]');
+  if (pill) document.querySelector('.pitch-form select[name="sector"]').value = pill.dataset.sector;
+});
