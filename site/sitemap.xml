@@ -1,6 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://emober-angels.lat/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://emober-angels.lat/privacy</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://emober-angels.lat/terms</loc><lastmod>2026-12-05</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://emober-angels.lat/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/"/>
+  </url>
+  <url>
+    <loc>https://emober-angels.lat/es/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/"/>
+  </url>
+  <url>
+    <loc>https://emober-angels.lat/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/privacy"/>
+  </url>
+  <url>
+    <loc>https://emober-angels.lat/es/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/privacy"/>
+  </url>
+  <url>
+    <loc>https://emober-angels.lat/terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/terms"/>
+  </url>
+  <url>
+    <loc>https://emober-angels.lat/es/terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emober-angels.lat/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emober-angels.lat/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emober-angels.lat/terms"/>
+  </url>
 </urlset>

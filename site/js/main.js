@@ -5,7 +5,7 @@ const mobile = window.matchMedia('(max-width: 1023.98px)');
 
 function setOpen(open) {
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  toggle.setAttribute('aria-label', open ? toggle.dataset.close : toggle.dataset.open); // labels live on the button, one per language
   nav.dataset.open = String(open);
 }
 
