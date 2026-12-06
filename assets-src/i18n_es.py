@@ -47,7 +47,7 @@ PAIRS = [
     (">Send your pitch<", ">Envía tu pitch<"),
     # hero
     (">Angel investing · own capital<", ">Inversión ángel · capital propio<"),
-    ("Early checks for founders building what Latin America runs on.", "Primeros cheques para fundadores que construyen lo que mueve a Latinoamérica."),
+    ("Early checks for founders building what Latin America runs on.", "Primeros cheques para fundadores que mueven Latinoamérica."),
     ("Pre-seed and seed companies in mobility and energy, fintech infrastructure and applied AI.",
      "Empresas pre-seed y seed de movilidad y energía, infraestructura fintech e IA aplicada."),
     (" Our own capital, $25K–$100K per company.", " Capital propio, $25K–$100K por empresa."),
