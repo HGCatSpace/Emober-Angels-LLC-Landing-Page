@@ -360,6 +360,8 @@ a:hover{color:var(--copper-deep)}
 .bc .bio{margin-top:12px;font-size:12px;line-height:1.45;color:var(--slate)}
 .ph{display:grid;place-items:end center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
 .ph svg{width:82%;height:82%}
+.founder{max-width:640px;font-size:16px;line-height:1.6;color:var(--slate);text-wrap:pretty}
+.founder p+p{margin-top:14px}
 /* touch and narrow screens: each card turns to face you as it scrolls to the middle of the screen */
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
   .bc.front{animation:face linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
@@ -369,11 +371,11 @@ a:hover{color:var(--copper-deep)}
 @media (min-width:600px){.cards{flex-flow:row wrap;justify-content:center;gap:64px 40px}}
 @media (min-width:1024px){
   .team{padding:128px var(--gutter) 152px}
-  .cards{margin-top:104px}
+  .cards{display:grid;grid-template-columns:auto minmax(0,1fr);gap:80px;align-items:center;max-width:1140px;margin:104px auto 0}
+  .founder{font-size:18px}
 }
 /* desktop with a pointer: the cards lie tilted on the table and turn to face you on hover */
 @media (min-width:1280px) and (hover:hover){
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;justify-items:center}
   .bslot{width:380px;height:224px;--rule:18px;--pad:22px}
   .bc{--tilt:perspective(1300px) rotateX(36deg) rotateZ(-10deg)}
   .bc.front{animation:none;transform:var(--tilt);box-shadow:0 1px 0 rgba(19,33,58,.22),0 2px 3px rgba(19,33,58,.16),10px 16px 18px -6px rgba(19,33,58,.34),28px 44px 50px -14px rgba(19,33,58,.24)}
