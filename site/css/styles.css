@@ -25,7 +25,7 @@
 
 /* Base */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px;scrollbar-color:var(--stone) var(--paper)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);scrollbar-color:var(--stone) var(--paper)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--copper);accent-color:var(--ink)}
 img,svg{display:block;max-width:100%}
@@ -49,14 +49,24 @@ a:hover{color:var(--copper-deep)}
 .btn:focus-visible{outline-color:var(--copper)}
 
 /* Header */
-.site-header{position:relative;z-index:10;height:var(--header-h);display:flex;align-items:center;gap:40px;padding:0 var(--gutter);border-bottom:1px solid var(--stone-light);background:var(--paper)}
+.site-header{position:sticky;top:0;z-index:10;height:var(--header-h);display:flex;align-items:center;gap:40px;padding:0 var(--gutter);border-bottom:1px solid var(--stone-light);background:var(--paper)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand svg{width:28px;height:28px}
 .brand .wordmark{font-size:16px}
 .nav{margin-left:auto;display:flex;align-items:center;gap:32px;font-size:15px}
 .nav a{text-decoration:none}
+.nav .lang{font-weight:600;color:var(--copper-deep)}
 .nav .btn{height:44px}
 .menu-toggle{display:none}
+/* Once the page scrolls the bar turns navy (main.js sets data-scrolled); only colors change, never size or position */
+.site-header{color:var(--ink);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.site-header[data-scrolled]{background:var(--ink);color:var(--paper);border-bottom-color:var(--ink)}
+.site-header[data-scrolled] .menu-toggle{background:transparent;color:var(--paper);border-color:rgba(246,245,241,.4)}
+@media (min-width:1024px){
+  .site-header[data-scrolled] .nav .lang{color:var(--copper-light)}
+  .site-header[data-scrolled] .nav .btn{background:var(--paper);color:var(--ink)}
+  .site-header[data-scrolled] .nav .btn:hover{background:#fff}
+}
 @media (min-width:1024px){
   .brand{gap:12px}
   .brand svg{width:32px;height:32px}
@@ -64,13 +74,13 @@ a:hover{color:var(--copper-deep)}
 }
 /* Below desktop the nav becomes a sheet under the header, opened by the menu button */
 @media (max-width:1023.98px){
-  .menu-toggle{display:grid;place-items:center;margin-left:auto;width:48px;height:48px;border:1px solid var(--stone);border-radius:3px;background:var(--paper);color:var(--ink);cursor:pointer}
+  .menu-toggle{display:grid;place-items:center;margin-left:auto;width:48px;height:48px;border:1px solid var(--stone);border-radius:3px;background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
   .menu-toggle .bar{transition:transform .3s var(--ease),opacity .2s}
   .menu-toggle[aria-expanded="true"] .b1{transform:translateY(6px) rotate(45deg)}
   .menu-toggle[aria-expanded="true"] .b2{opacity:0}
   .menu-toggle[aria-expanded="true"] .b3{transform:translateY(-6px) rotate(-45deg)}
   .menu-toggle .bar{transform-box:fill-box;transform-origin:center}
-  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 24px;background:var(--paper);border-bottom:1px solid var(--stone-light);box-shadow:0 24px 40px -24px rgba(19,33,58,.35)}
+  .nav{position:absolute;left:0;right:0;top:100%;color:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 24px;background:var(--paper);border-bottom:1px solid var(--stone-light);box-shadow:0 24px 40px -24px rgba(19,33,58,.35)}
   .nav a:not(.btn){font-family:var(--serif);font-size:24px;padding:12px 0;border-bottom:1px solid var(--stone-light)}
   .nav .btn{margin-top:20px;height:52px;font-size:16px}
   .nav[data-open="false"]{display:none}
@@ -94,6 +104,11 @@ a:hover{color:var(--copper-deep)}
 .quick{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .quick .btn{height:54px;font-size:16px}
 .note{margin-top:12px;font-size:14px;color:var(--slate)}
+/* pitch form result, announced by role="status"; the honeypot field stays off-screen for people */
+.status{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
+.status:empty{display:none}
+.status[data-state="error"]{color:var(--copper-deep)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media (min-width:600px){
   .quick{flex-direction:row;align-items:flex-end;gap:10px}
   .quick .field{flex:1;min-width:0}
@@ -358,8 +373,10 @@ a:hover{color:var(--copper-deep)}
 .bc .mark{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.08em}
 .bc .mark svg{width:18px;height:18px}
 .bc .bio{margin-top:12px;font-size:12px;line-height:1.45;color:var(--slate)}
-.ph{display:grid;place-items:end center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
-.ph svg{width:82%;height:82%}
+.ph{display:grid;place-items:end center;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
+.ph{object-fit:cover}
+.founder{max-width:640px;font-size:16px;line-height:1.6;color:var(--slate);text-wrap:pretty}
+.founder p+p{margin-top:14px}
 /* touch and narrow screens: each card turns to face you as it scrolls to the middle of the screen */
 @supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
   .bc.front{animation:face linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
@@ -369,11 +386,11 @@ a:hover{color:var(--copper-deep)}
 @media (min-width:600px){.cards{flex-flow:row wrap;justify-content:center;gap:64px 40px}}
 @media (min-width:1024px){
   .team{padding:128px var(--gutter) 152px}
-  .cards{margin-top:104px}
+  .cards{display:grid;grid-template-columns:auto minmax(0,1fr);gap:80px;align-items:center;max-width:1140px;margin:104px auto 0}
+  .founder{font-size:18px}
 }
 /* desktop with a pointer: the cards lie tilted on the table and turn to face you on hover */
 @media (min-width:1280px) and (hover:hover){
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;justify-items:center}
   .bslot{width:380px;height:224px;--rule:18px;--pad:22px}
   .bc{--tilt:perspective(1300px) rotateX(36deg) rotateZ(-10deg)}
   .bc.front{animation:none;transform:var(--tilt);box-shadow:0 1px 0 rgba(19,33,58,.22),0 2px 3px rgba(19,33,58,.16),10px 16px 18px -6px rgba(19,33,58,.34),28px 44px 50px -14px rgba(19,33,58,.24)}
@@ -388,7 +405,7 @@ a:hover{color:var(--copper-deep)}
   .bc .mark{font-size:11px}
   .bc .mark svg{width:20px;height:20px}
   .bc .bio{font-size:13px}
-  .ph{width:56px;height:56px}
+  .ph{width:84px;height:84px}
 }
 
 /* FAQ */

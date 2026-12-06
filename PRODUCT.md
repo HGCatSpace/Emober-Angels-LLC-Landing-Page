@@ -44,7 +44,7 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 ## Evidence on Hand
 
 - None yet: no portfolio, no traction figures, no testimonials, no press. Future work must not fabricate any of these.
-- **Team: fictional demo placeholders** (Mateo Ríos Calderón, Lucía Montenegro, Daniel Ferreyra), chosen by the user for the demo only. Like the entity data above, they are fictional and would need replacing before any real use.
+- **Team:** only the founder, Ariel Gustavo Revollo (Founder & CEO), with the bio he provided (2026-12-05). Emober Angels is his own angel vehicle; it is not owned by MOBI LATAM, where he is also founder and CEO. All contact goes to emoberangelsllc@gmail.com.
 
 ## Product Principles
 

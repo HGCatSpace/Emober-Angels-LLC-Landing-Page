@@ -5,7 +5,7 @@ const mobile = window.matchMedia('(max-width: 1023.98px)');
 
 function setOpen(open) {
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  toggle.setAttribute('aria-label', open ? toggle.dataset.close : toggle.dataset.open); // labels live on the button, one per language
   nav.dataset.open = String(open);
 }
 
@@ -62,4 +62,40 @@ if (track) {
 
   // desktop opens on the middle line so all three show; small screens open on the first
   show(real[matchMedia('(min-width: 1024px)').matches ? 1 : 0]);
+}
+
+// "Pitch us" on a Thesis card opens the pitch form with that card's sector already chosen
+document.addEventListener('click', (e) => {
+  const pill = e.target.closest('[data-sector]');
+  if (pill) document.querySelector('.pitch-form select[name="sector"]').value = pill.dataset.sector;
+});
+
+// Pitch forms: post to the Worker (/api/pitch) and report the result in place; the messages live on the form (one per language)
+for (const form of document.querySelectorAll('form[data-pitch]')) {
+  const status = form.parentElement.querySelector('.status');
+  const say = (key, state) => { status.textContent = form.dataset[key]; status.dataset.state = state; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    say('sending', 'busy');
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      say('sent', 'ok');
+    } catch {
+      say('failed', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+// The header turns navy once the page leaves the top (styles in .site-header[data-scrolled])
+const header = document.querySelector('.site-header');
+if (header) {
+  const paint = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  paint();
+  window.addEventListener('scroll', paint, { passive: true });
 }
