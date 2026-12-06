@@ -91,3 +91,11 @@ for (const form of document.querySelectorAll('form[data-pitch]')) {
     }
   });
 }
+
+// The header turns navy once the page leaves the top (styles in .site-header[data-scrolled])
+const header = document.querySelector('.site-header');
+if (header) {
+  const paint = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  paint();
+  window.addEventListener('scroll', paint, { passive: true });
+}
