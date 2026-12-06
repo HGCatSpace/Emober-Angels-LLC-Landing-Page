@@ -1,0 +1,22 @@
+// Deploy: pnpm dlx wrangler@4 deploy   (the static site is site/, the pitch endpoint is worker/index.js)
+{
+  "name": "emober-angels",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // the site lives only on its own domain; the *.workers.dev copy stays off
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "emober-angels.lat", "custom_domain": true },
+    { "pattern": "www.emober-angels.lat", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Routing must be on for emober-angels.lat with this address verified as a destination
+  "send_email": [{ "name": "PITCH_MAIL", "destination_address": "emoberangelsllc@gmail.com" }]
+}

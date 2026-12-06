@@ -69,3 +69,25 @@ document.addEventListener('click', (e) => {
   const pill = e.target.closest('[data-sector]');
   if (pill) document.querySelector('.pitch-form select[name="sector"]').value = pill.dataset.sector;
 });
+
+// Pitch forms: post to the Worker (/api/pitch) and report the result in place; the messages live on the form (one per language)
+for (const form of document.querySelectorAll('form[data-pitch]')) {
+  const status = form.parentElement.querySelector('.status');
+  const say = (key, state) => { status.textContent = form.dataset[key]; status.dataset.state = state; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    say('sending', 'busy');
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      say('sent', 'ok');
+    } catch {
+      say('failed', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

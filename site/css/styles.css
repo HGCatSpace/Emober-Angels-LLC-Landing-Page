@@ -94,6 +94,11 @@ a:hover{color:var(--copper-deep)}
 .quick{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .quick .btn{height:54px;font-size:16px}
 .note{margin-top:12px;font-size:14px;color:var(--slate)}
+/* pitch form result, announced by role="status"; the honeypot field stays off-screen for people */
+.status{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
+.status:empty{display:none}
+.status[data-state="error"]{color:var(--copper-deep)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media (min-width:600px){
   .quick{flex-direction:row;align-items:flex-end;gap:10px}
   .quick .field{flex:1;min-width:0}
