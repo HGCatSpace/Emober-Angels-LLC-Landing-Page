@@ -8,7 +8,7 @@ T_EN = "Emober Angels | Angel investment in Latin America &amp; Bolivia"
 D_EN = ("Emober Angels LLC: $25K–$100K angel checks from our own capital for pre-seed and seed startups in mobility, "
         "fintech and applied AI across Latin America and Bolivia.")
 MSG_EN = ('data-sending="Sending…" data-sent="Thank you. Your pitch is in, and we reply within two weeks." '
-          'data-failed="We could not send it. Try again, or email emoberangelsllc@gmail.com."')
+          'data-failed="We could not send it. Try again, or email hello@emober-angels.lat."')
 
 PAIRS = [
     # head
@@ -52,7 +52,7 @@ PAIRS = [
      "Empresas pre-seed y seed de movilidad y energía, infraestructura fintech e IA aplicada."),
     (" Our own capital, $25K–$100K per company.", " Capital propio, $25K–$100K por empresa."),
     (MSG_EN, 'data-sending="Enviando…" data-sent="Gracias. Recibimos tu pitch y respondemos en dos semanas." '
-             'data-failed="No pudimos enviarlo. Inténtalo de nuevo o escríbenos a emoberangelsllc@gmail.com."'),
+             'data-failed="No pudimos enviarlo. Inténtalo de nuevo o escríbenos a hello@emober-angels.lat."'),
     ("Work email<input", "Correo de trabajo<input"),
     ('placeholder="you@company.com"', 'placeholder="tu@empresa.com"'),
     ("Deck link<input", "Enlace al deck<input"),
@@ -129,7 +129,7 @@ PAIRS = [
     ("From pitch to check in about six weeks.", "Del pitch al cheque en unas seis semanas."),
     ("Your deck and three lines on what you build.", "Tu deck y tres líneas sobre lo que construyes."),
     (">02 · Within 2 weeks<", ">02 · En 2 semanas<"),
-    ("Thirty minutes with our founder.", "Treinta minutos con nuestro fundador."),
+    ("Thirty minutes with our team.", "Treinta minutos con nuestro equipo."),
     ("Customers, numbers and references.", "Clientes, números y referencias."),
     (">04 · Decision<", ">04 · Decisión<"),
     ('<h3 class="serif">Check</h3>', '<h3 class="serif">Cheque</h3>'),
@@ -138,19 +138,12 @@ PAIRS = [
     ("Founders who know the customer firsthand.", "Fundadores que conocen al cliente de primera mano."),
     ("A product already in someone’s hands.", "Un producto que ya está en manos de alguien."),
     ("A market that Latin America makes harder, and better.", "Un mercado que Latinoamérica hace más difícil, y mejor."),
-    # team (the bio stays in the founder's own first-person voice)
+    # team (names to be announced)
     ('<p class="kick">Team</p>', '<p class="kick">Equipo</p>'),
-    ("The founder who <em>reads</em> your pitch.", "El fundador que <em>lee</em> tu pitch."),
-    ("Every pitch is read by our founder, not a screener.", "Cada pitch lo lee nuestro fundador, no un filtro."),
-    ('alt="Photo of Ariel Gustavo Revollo"', 'alt="Foto de Ariel Gustavo Revollo"'),
-    ("Founder &amp; CEO", "Fundador y CEO"),
-    ("Reads every pitch and makes the final call.", "Lee cada pitch y toma la decisión final."),
-    ("I am a Latino high-tech entrepreneur specializing in manufacturing processes and embedded finance, with more than 12 years of experience developing Industry 4.0 technologies across Latin America. I studied Financial Engineering at the Bolivian Catholic University and was recognized as an MIT Innovators Under 35 awardee.",
-     "Soy un emprendedor latino de alta tecnología, especializado en procesos de manufactura y finanzas embebidas, con más de 12 años de experiencia desarrollando tecnologías de Industria 4.0 en Latinoamérica. Estudié Ingeniería Financiera en la Universidad Católica Boliviana y fui reconocido como MIT Innovators Under 35."),
-    ("I lead Commercial Management at WILDA Industrial Equipment, a family business, and serve as Latin America Manager at FEYSAMA SL. I also co-founded Quantum Motors, an electric vehicle manufacturer, and T4, a startup incubator.",
-     "Lidero la Gerencia Comercial de WILDA Industrial Equipment, una empresa familiar, y soy Gerente para Latinoamérica de FEYSAMA SL. También cofundé Quantum Motors, fabricante de vehículos eléctricos, y T4, una incubadora de startups."),
-    ("Today I am the Founder and CEO of MOBI LATAM, a mobility startup with operations in four Latin American countries, leading the electric transition of last-mile delivery in emerging markets.",
-     "Hoy soy fundador y CEO de MOBI LATAM, una startup de movilidad con operaciones en cuatro países de Latinoamérica, que lidera la transición eléctrica del delivery de última milla en mercados emergentes."),
+    ("The people who <em>read</em> your pitch.", "Las personas que <em>leen</em> tu pitch."),
+    ("Every pitch is read by our team, not a screener.", "Cada pitch lo lee nuestro equipo, no un filtro."),
+    ('<h3 class="serif">Coming soon</h3>', '<h3 class="serif">Próximamente</h3>'),
+    ("New team member, to be announced.", "Nuevo integrante del equipo, por anunciar."),
     # faq
     ('<p class="kick">FAQ</p>', '<p class="kick">Preguntas</p>'),
     ("Before you send it.", "Antes de enviarlo."),

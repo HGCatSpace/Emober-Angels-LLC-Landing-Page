@@ -40,4 +40,4 @@ Nota sobre thesis-ai v2: la tablet es horizontal y ocupa el 48 % del ancho, más
 
 ## Equipo
 
-`founder-ariel.png`: foto de Ariel Gustavo Revollo enviada por el cliente el 2026-12-05 (1200×1200, fondo negro). Se recortó a cabeza y hombros (x 350–850, y 40–540) para el círculo de la tarjeta.
+`founder-ariel.png`: foto de Ariel Gustavo Revollo enviada por el cliente el 2026-12-05 (1200×1200, fondo negro). Se recortó a cabeza y hombros (x 350–850, y 40–540) para el círculo de la tarjeta. Desde el 2026-12-06 no se usa: a pedido del usuario el equipo muestra 3 tarjetas "Coming soon" sin nombres. El original queda aquí para cuando se anuncie el equipo.

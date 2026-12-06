@@ -44,7 +44,7 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 ## Evidence on Hand
 
 - None yet: no portfolio, no traction figures, no testimonials, no press. Future work must not fabricate any of these.
-- **Team:** only the founder, Ariel Gustavo Revollo (Founder & CEO), with the bio he provided (2026-12-05). Emober Angels is his own angel vehicle; it is not owned by MOBI LATAM, where he is also founder and CEO. All contact goes to emoberangelsllc@gmail.com.
+- **Team:** three business cards with no names ("Coming soon" / "Próximamente") until the team is announced (2026-12-06). The founder's bio and photo were removed from the site; the photo source stays in assets-src/img/. Emober Angels is not owned by MOBI LATAM.
 
 ## Product Principles
 
