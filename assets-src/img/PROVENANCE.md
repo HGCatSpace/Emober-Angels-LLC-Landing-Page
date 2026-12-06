@@ -37,7 +37,3 @@ Las de Fintech y Applied AI no contaban su línea: en una solo se ven celulares,
 Nota sobre thesis-fintech v2: arriba a la izquierda se ven un letrero de Pepsi y una refrigeradora roja, aunque el prompt pedía "no logos". El encuadre de la tarjeta (desktop y móvil) los deja fuera. Si la foto se usa completa en otro lugar, hay que borrarlos o regenerarla. Su recorte sale de `birefnet-general-lite`.
 
 Nota sobre thesis-ai v2: la tablet es horizontal y ocupa el 48 % del ancho, más que una tarjeta vertical. Por eso la foto se encoge hasta que la tablet entera cabe en la tarjeta. Así no cubre los ~115 px de abajo, que quedan bajo el color sólido; la foto se funde ahí con una máscara de 70 px. El título del panel ("Cpsstbrn Dsshbsrd") es texto falso de la IA, pero es ilegible al tamaño de la tarjeta. El recorte sale de `birefnet-general-lite`.
-
-## Equipo
-
-`founder-ariel.png`: foto de Ariel Gustavo Revollo enviada por el cliente el 2026-12-05 (1200×1200, fondo negro). Se recortó a cabeza y hombros (x 350–850, y 40–540) para el círculo de la tarjeta. Desde el 2026-12-06 no se usa: a pedido del usuario el equipo muestra 3 tarjetas "Coming soon" sin nombres. El original queda aquí para cuando se anuncie el equipo.
