@@ -33,8 +33,8 @@ A small angel vehicle investing **only its own capital**: it does not raise mone
 
 - One-page site plus Privacy, Terms and 404. The pitch form is the only data capture.
 - Must never read as a crowdfunding or investor-capture platform: no investor login, no "invest with us", no minimum-investment language.
-- The demo deploy stays `noindex` until real data replaces the placeholders.
-- No client data exists. All entity data is invented for this stage and needs no verification (user decision, 2026-12-05): Delaware LLC formed 2026; office at 77 Ember Lane, Suite 300, Miami, FL 33131 (fictional street); domain emoberangels.com; hello@ / pitch@emoberangels.com; LinkedIn /company/emober-angels.
+- Live at https://emober-angels.lat (Cloudflare Pages) and indexable since 2026-12-05, by the user's decision, even though the team and entity data are still placeholders; replace them before the Mercury application.
+- No client data exists. All entity data is invented for this stage and needs no verification (user decision, 2026-12-05): Delaware LLC formed 2026; office at 77 Ember Lane, Suite 300, Miami, FL 33131 (fictional street); domain emober-angels.lat; hello@ / pitch@emober-angels.lat; LinkedIn /company/emober-angels.
 
 ## Brand Commitments
 

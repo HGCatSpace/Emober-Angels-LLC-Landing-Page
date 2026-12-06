@@ -1,5 +1,4 @@
-# Crawling stays open so search engines can read the noindex on the demo; remove noindex at launch, not this file.
 User-agent: *
 Allow: /
 
-Sitemap: https://emoberangels.com/sitemap.xml
+Sitemap: https://emober-angels.lat/sitemap.xml
