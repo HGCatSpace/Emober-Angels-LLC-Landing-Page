@@ -6,6 +6,8 @@
   // the site lives only on its own domain; the *.workers.dev copy stays off
   "workers_dev": false,
   "preview_urls": false,
+  // keep Worker logs (Workers → emober-angels → Logs), e.g. the reason a pitch e-mail failed
+  "observability": { "enabled": true },
   "routes": [
     { "pattern": "emober-angels.lat", "custom_domain": true },
     { "pattern": "www.emober-angels.lat", "custom_domain": true }
