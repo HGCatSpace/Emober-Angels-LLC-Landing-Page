@@ -364,8 +364,8 @@ a:hover{color:var(--copper-deep)}
 .bc .mark{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.08em}
 .bc .mark svg{width:18px;height:18px}
 .bc .bio{margin-top:12px;font-size:12px;line-height:1.45;color:var(--slate)}
-.ph{display:grid;place-items:end center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
-.ph svg{width:82%;height:82%}
+.ph{display:grid;place-items:end center;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#2A3A5C;box-shadow:0 0 0 1.5px var(--copper-light)}
+.ph{object-fit:cover}
 .founder{max-width:640px;font-size:16px;line-height:1.6;color:var(--slate);text-wrap:pretty}
 .founder p+p{margin-top:14px}
 /* touch and narrow screens: each card turns to face you as it scrolls to the middle of the screen */
@@ -396,7 +396,7 @@ a:hover{color:var(--copper-deep)}
   .bc .mark{font-size:11px}
   .bc .mark svg{width:20px;height:20px}
   .bc .bio{font-size:13px}
-  .ph{width:56px;height:56px}
+  .ph{width:84px;height:84px}
 }
 
 /* FAQ */

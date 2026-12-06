@@ -11,6 +11,8 @@ OUT = Path(__file__).parent.parent / "site" / "img"
 # source file -> widths to emit; never upscale past the source
 JOBS = {
     "hero-road.png": (960, 1200, 1536),
+    # Team: the founder's photo (sent by the client), cropped to head and shoulders; shown at 84px, so 252 covers 3x screens
+    "founder-ariel.png": (252,),
     # MOBI block: official color logo and the swap-station photo, both taken from MOBI's brand manual
     "mobi-logo.png": (400,),
     "mobi-fleet.png": (600, 800, 1408),

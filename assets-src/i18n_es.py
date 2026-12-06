@@ -142,7 +142,7 @@ PAIRS = [
     ('<p class="kick">Team</p>', '<p class="kick">Equipo</p>'),
     ("The founder who <em>reads</em> your pitch.", "El fundador que <em>lee</em> tu pitch."),
     ("Every pitch is read by our founder, not a screener.", "Cada pitch lo lee nuestro fundador, no un filtro."),
-    ('aria-label="Photo of Ariel Gustavo Revollo (pending)"', 'aria-label="Foto de Ariel Gustavo Revollo (pendiente)"'),
+    ('alt="Photo of Ariel Gustavo Revollo"', 'alt="Foto de Ariel Gustavo Revollo"'),
     ("Founder &amp; CEO", "Fundador y CEO"),
     ("Reads every pitch and makes the final call.", "Lee cada pitch y toma la decisión final."),
     ("I am a Latino high-tech entrepreneur specializing in manufacturing processes and embedded finance, with more than 12 years of experience developing Industry 4.0 technologies across Latin America. I studied Financial Engineering at the Bolivian Catholic University and was recognized as an MIT Innovators Under 35 awardee.",
